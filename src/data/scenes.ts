@@ -1,0 +1,245 @@
+// 场景数据结构
+
+export interface Choice {
+  id: string;
+  text: string;
+  resultText: string;  // 选择后的即时反馈
+  nextStepId: string;  // 跳转到不同的剧情ID
+}
+
+export interface SceneStep {
+  id: string;           // 步骤唯一ID
+  content: string;
+  background?: string;
+  choices: Choice[];
+}
+
+export interface Scene {
+  id: string;
+  name: string;
+  description: string;
+  icon: string;
+  color: string;
+  playCount: number;
+  rating: number;
+  endingCount: number;
+  estimatedTime: number;
+  tags: string[];
+  steps: Record<string, SceneStep>;  // 用对象存储，方便按ID查找
+  startStepId: string;  // 开始步骤的ID
+}
+
+export interface Ending {
+  id: string;
+  sceneId: string;
+  type: 'perfect' | 'good' | 'normal' | 'awkward' | 'bad' | 'hidden';
+  name: string;
+  description: string;
+  goldSentence: string;
+  probability: number;
+}
+
+// 场景数据
+export const scenes: Record<string, Scene> = {
+  elevator: {
+    id: 'elevator',
+    name: '电梯惊魂',
+    description: '你和暗恋的人被困在电梯里...',
+    icon: '🚪',
+    color: '#FF6B6B',
+    playCount: 23456,
+    rating: 4.8,
+    endingCount: 4,
+    estimatedTime: 30,
+    tags: ['浪漫', '职场', '短剧'],
+    startStepId: 'start',
+    steps: {
+      'start': {
+        id: 'start',
+        content: '你和暗恋的人一起走进电梯。按下楼层键后，电梯缓缓上升。空气突然安静得可怕。',
+        choices: [
+          { id: 'A', text: '偷偷看她', resultText: '你余光瞥向她...', nextStepId: 'step1_a' },
+          { id: 'B', text: '假装看手机', resultText: '你低头刷着手机...', nextStepId: 'step1_b' },
+          { id: 'C', text: '主动搭话', resultText: '你随便找了个话题...', nextStepId: 'step1_c' },
+          { id: 'D', text: '保持沉默', resultText: '你选择沉默...', nextStepId: 'step1_d' },
+        ],
+      },
+      // 不同的选择导致不同的剧情分支
+      'step1_a': {
+        id: 'step1_a',
+        content: '她似乎察觉到了你的目光，转头对你笑了笑。你的心跳漏了一拍。',
+        choices: [
+          { id: 'A', text: '鼓起勇气说话', resultText: '你终于开口了...', nextStepId: 'step2_a1' },
+          { id: 'B', text: '尴尬地低头', resultText: '你赶紧低下头...', nextStepId: 'step2_a2' },
+          { id: 'C', text: '回以微笑', resultText: '你冲她笑了笑...', nextStepId: 'step2_a3' },
+          { id: 'D', text: '按电梯按钮', resultText: '你假装去按按钮...', nextStepId: 'step2_a2' },
+        ],
+      },
+      'step1_b': {
+        id: 'step1_b',
+        content: '手机屏幕的亮光在昏暗的电梯里格外刺眼。你余光瞥见她也在看手机。',
+        choices: [
+          { id: 'A', text: '刷朋友圈', resultText: '你漫不经心地刷着...', nextStepId: 'step2_b1' },
+          { id: 'B', text: '收起手机', resultText: '你把手机收起来...', nextStepId: 'step2_b2' },
+          { id: 'C', text: '偷偷拍照', resultText: '你想偷拍一张...', nextStepId: 'step2_b3' },
+          { id: 'D', text: '假装打电话', resultText: '你假装打电话...', nextStepId: 'step2_b2' },
+        ],
+      },
+      'step1_c': {
+        id: 'step1_c',
+        content: '你随便找了个话题，她礼貌地回应着。气氛似乎没那么尴尬了。',
+        choices: [
+          { id: 'A', text: '继续聊天', resultText: '你继续找话题...', nextStepId: 'step2_c1' },
+          { id: 'B', text: '聊工作', resultText: '你聊起工作...', nextStepId: 'step2_c2' },
+          { id: 'C', text: '聊天气', resultText: '你说了句"今天天气真好"...', nextStepId: 'step2_c3' },
+          { id: 'D', text: '沉默下来', resultText: '你又沉默了...', nextStepId: 'step2_c2' },
+        ],
+      },
+      'step1_d': {
+        id: 'step1_d',
+        content: '电梯里安静得能听见彼此的呼吸。你能闻到她身上淡淡的香水味。',
+        choices: [
+          { id: 'A', text: '深呼吸', resultText: '你深吸一口气...', nextStepId: 'step2_d1' },
+          { id: 'B', text: '偷看她', resultText: '你偷偷看了她一眼...', nextStepId: 'step2_d2' },
+          { id: 'C', text: '整理衣服', resultText: '你假装整理衣服...', nextStepId: 'step2_d2' },
+          { id: 'D', text: '看向楼层', resultText: '你盯着跳动的数字...', nextStepId: 'step2_d3' },
+        ],
+      },
+      // 第二层分支
+      'step2_a1': {
+        id: 'step2_a1',
+        content: '你们聊了起来，从工作聊到生活。你发现你们有好多共同话题。',
+        choices: [
+          { id: 'A', text: '要联系方式', resultText: '你鼓起勇气开口...', nextStepId: 'ending_perfect' },
+          { id: 'B', text: '继续聊天', resultText: '你舍不得结束对话...', nextStepId: 'ending_good' },
+          { id: 'C', text: '开玩笑', resultText: '你开了个玩笑...', nextStepId: 'ending_normal' },
+          { id: 'D', text: '告别', resultText: '你到站了...', nextStepId: 'ending_awkward' },
+        ],
+      },
+      'step2_a2': {
+        id: 'step2_a2',
+        content: '空气突然安静下来，弥漫着尴尬的气息。',
+        choices: [
+          { id: 'A', text: '找话题', resultText: '你想找话题...', nextStepId: 'ending_awkward' },
+          { id: 'B', text: '看手机', resultText: '你低头看手机...', nextStepId: 'ending_normal' },
+          { id: 'C', text: '等她先说', resultText: '你等着她开口...', nextStepId: 'ending_awkward' },
+          { id: 'D', text: '深呼吸', resultText: '你深呼吸...', nextStepId: 'ending_normal' },
+        ],
+      },
+      'step2_a3': {
+        id: 'step2_a3',
+        content: '你们相视一笑，仿佛认识了很久的老朋友。',
+        choices: [
+          { id: 'A', text: '自我介绍', resultText: '你做了自我介绍...', nextStepId: 'ending_perfect' },
+          { id: 'B', text: '聊聊天', resultText: '你们聊了起来...', nextStepId: 'ending_good' },
+          { id: 'C', text: '保持微笑', resultText: '你继续微笑...', nextStepId: 'ending_normal' },
+          { id: 'D', text: '道别', resultText: '电梯门开了...', nextStepId: 'ending_good' },
+        ],
+      },
+      // 更多分支... (简化处理，其他分支走到同一个中间步骤)
+      'step2_b1': { id: 'step2_b1', content: '你刷着手机，时间过得很慢。', choices: [{ id: 'A', text: '收起手机', resultText: '你收起手机...', nextStepId: 'step3_shared' }, { id: 'B', text: '继续刷', resultText: '你继续刷...', nextStepId: 'step3_shared' }, { id: 'C', text: '偷看她', resultText: '你偷偷看她...', nextStepId: 'step3_shared' }, { id: 'D', text: '叹气', resultText: '你叹了口气...', nextStepId: 'step3_shared' }] },
+      'step2_b2': { id: 'step2_b2', content: '你收起手机，发现她正在看你。', choices: [{ id: 'A', text: '打招呼', resultText: '你打了个招呼...', nextStepId: 'step3_shared' }, { id: 'B', text: '点头', resultText: '你点了点头...', nextStepId: 'step3_shared' }, { id: 'C', text: '微笑', resultText: '你笑了笑...', nextStepId: 'step3_shared' }, { id: 'D', text: '低头', resultText: '你又低下了头...', nextStepId: 'step3_shared' }] },
+      'step2_b3': { id: 'step2_b3', content: '你偷拍了一张，闪光灯忘了关...', choices: [{ id: 'A', text: '道歉', resultText: '你连忙道歉...', nextStepId: 'ending_awkward' }, { id: 'B', text: '删掉', resultText: '你删掉了照片...', nextStepId: 'ending_normal' }, { id: 'C', text: '开玩笑', resultText: '你开了个玩笑...', nextStepId: 'ending_good' }, { id: 'D', text: '假装没事', resultText: '你假装没事...', nextStepId: 'ending_awkward' }] },
+      'step2_c1': { id: 'step2_c1', content: '你们越聊越投机，电梯仿佛变成了聊天室。', choices: [{ id: 'A', text: '要微信', resultText: '你加了微信...', nextStepId: 'ending_perfect' }, { id: 'B', text: '继续聊', resultText: '你们一直聊...', nextStepId: 'ending_good' }, { id: 'C', text: '聊别的话题', resultText: '你换个话题...', nextStepId: 'ending_normal' }, { id: 'D', text: '听她说', resultText: '你听她讲...', nextStepId: 'ending_good' }] },
+      'step2_c2': { id: 'step2_c2', content: '工作的话题有点无聊，气氛逐渐冷却。', choices: [{ id: 'A', text: '换话题', resultText: '你换个话题...', nextStepId: 'step3_shared' }, { id: 'B', text: '沉默', resultText: '你沉默了...', nextStepId: 'step3_shared' }, { id: 'C', text: '聊生活', resultText: '你聊起生活...', nextStepId: 'step3_shared' }, { id: 'D', text: '看手机', resultText: '你看手机...', nextStepId: 'step3_shared' }] },
+      'step2_c3': { id: 'step2_c3', content: '"今天天气真好"——电梯里没有窗户。她说你在开玩笑。', choices: [{ id: 'A', text: '道歉', resultText: '你道歉...', nextStepId: 'ending_awkward' }, { id: 'B', text: '解释', resultText: '你解释了一下...', nextStepId: 'ending_normal' }, { id: 'C', text: '笑着说', resultText: '你笑着说...', nextStepId: 'ending_good' }, { id: 'D', text: '换个话题', resultText: '你换个话题...', nextStepId: 'step3_shared' }] },
+      'step2_d1': { id: 'step2_d1', content: '深吸一口气，你平静了一些。但心跳还是很快。', choices: [{ id: 'A', text: '主动说话', resultText: '你主动开口...', nextStepId: 'ending_good' }, { id: 'B', text: '继续等待', resultText: '你继续等待...', nextStepId: 'step3_shared' }, { id: 'C', text: '整理思路', resultText: '你整理了一下思路...', nextStepId: 'ending_normal' }, { id: 'D', text: '听音乐', resultText: '你假装听音乐...', nextStepId: 'step3_shared' }] },
+      'step2_d2': { id: 'step2_d2', content: '她正在看你，四目相对的那一刻，时间仿佛静止了。', choices: [{ id: 'A', text: '打招呼', resultText: '你打了个招呼...', nextStepId: 'ending_perfect' }, { id: 'B', text: '微笑', resultText: '你笑了笑...', nextStepId: 'ending_good' }, { id: 'C', text: '低头', resultText: '你低下了头...', nextStepId: 'ending_awkward' }, { id: 'D', text: '说Hi', resultText: '你说了声Hi...', nextStepId: 'ending_good' }] },
+      'step2_d3': { id: 'step2_d3', content: '数字跳动得很慢，电梯迟迟不到。', choices: [{ id: 'A', text: '按报警', resultText: '你想按报警...', nextStepId: 'step3_shared' }, { id: 'B', text: '耐心等待', resultText: '你耐心等待...', nextStepId: 'step3_shared' }, { id: 'C', text: '和她说话', resultText: '你和她说话...', nextStepId: 'ending_good' }, { id: 'D', text: '检查手机', resultText: '你检查手机...', nextStepId: 'step3_shared' }] },
+      // 共享的第三步（如果需要更多步骤）
+      'step3_shared': {
+        id: 'step3_shared',
+        content: '突然，电梯剧烈晃动了一下，灯光闪烁后熄灭。黑暗中，你发现电梯停了。',
+        choices: [
+          { id: 'A', text: '深呼吸', resultText: '你深吸一口气...', nextStepId: 'ending_normal' },
+          { id: 'B', text: '打开手电筒', resultText: '你打开手机手电筒...', nextStepId: 'ending_good' },
+          { id: 'C', text: '喊"有人吗"', resultText: '你试着喊了两声...', nextStepId: 'ending_awkward' },
+          { id: 'D', text: '等对方先说', resultText: '你等着她先开口...', nextStepId: 'ending_normal' },
+        ],
+      },
+    },
+  },
+};
+
+// 结局数据
+export const endings: Record<string, Ending[]> = {
+  elevator: [
+    {
+      id: 'ending_perfect',
+      sceneId: 'elevator',
+      type: 'perfect',
+      name: '在一起',
+      description: '你们交换了联系方式，后来经常一起出来。你们在一起了！',
+      goldSentence: '原来最暗的时刻，才能看到最真的心。',
+      probability: 0.15,
+    },
+    {
+      id: 'ending_good',
+      sceneId: 'elevator',
+      type: 'good',
+      name: '朋友以上',
+      description: '虽然没有在一起，但你们成了好朋友，偶尔会约出来吃饭。',
+      goldSentence: '有些话，说出口就赢了。',
+      probability: 0.25,
+    },
+    {
+      id: 'ending_normal',
+      sceneId: 'elevator',
+      type: 'normal',
+      name: '各回各家',
+      description: '尴尬地告别，各自回到各自的生活。',
+      goldSentence: '最怕空气突然安静。',
+      probability: 0.30,
+    },
+    {
+      id: 'ending_awkward',
+      sceneId: 'elevator',
+      type: 'awkward',
+      name: '朋友都做不成',
+      description: '你说了什么不该说的话，现在连朋友都没得做了。',
+      goldSentence: '30秒毁掉所有。',
+      probability: 0.30,
+    },
+  ],
+};
+
+// 辅助函数
+export function getSceneStep(sceneId: string, stepId: string): SceneStep | null {
+  const scene = scenes[sceneId];
+  if (!scene) return null;
+  return scene.steps[stepId] || null;
+}
+
+export function getStartStep(sceneId: string): SceneStep | null {
+  const scene = scenes[sceneId];
+  if (!scene) return null;
+  return scene.steps[scene.startStepId] || null;
+}
+
+export function getRandomSceneId(): string {
+  const keys = Object.keys(scenes);
+  return keys[Math.floor(Math.random() * keys.length)];
+}
+
+export function calculateEnding(sceneId: string, choices: { stepId: string; choice: string }[]): Ending {
+  const sceneEndings = endings[sceneId] || [];
+  const random = Math.random();
+  let cumulative = 0;
+  
+  for (const ending of sceneEndings) {
+    cumulative += ending.probability;
+    if (random <= cumulative) {
+      return ending;
+    }
+  }
+  
+  return sceneEndings[sceneEndings.length - 1] || sceneEndings[0];
+}
+
+export function getEndingById(endingId: string, sceneId: string): Ending | null {
+  const sceneEndings = endings[sceneId] || [];
+  return sceneEndings.find(e => e.id === endingId) || null;
+}
+
+// 重新导出 useGameStore
+export { useGameStore } from "@/stores/gameStore";
