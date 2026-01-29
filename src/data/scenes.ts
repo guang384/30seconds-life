@@ -201,6 +201,232 @@ export const endings: Record<string, Ending[]> = {
       probability: 0.30,
     },
   ],
+
+  // 相亲翻车结局
+  blind_date: [
+    {
+      id: 'ending_perfect',
+      sceneId: 'blind_date',
+      type: 'perfect',
+      name: '复合',
+      description: '原来都是命中注定！你们决定重新在一起。',
+      goldSentence: '有些人，注定会再相遇。',
+      probability: 0.15,
+    },
+    {
+      id: 'ending_good',
+      sceneId: 'blind_date',
+      type: 'good',
+      name: '重新认识',
+      description: '你们决定放下过去，重新认识彼此。',
+      goldSentence: '有些人，值得再给一次机会。',
+      probability: 0.25,
+    },
+    {
+      id: 'ending_normal',
+      sceneId: 'blind_date',
+      type: 'normal',
+      name: '尴尬散场',
+      description: '这次相亲以尴尬收场，但至少礼貌地道了别。',
+      goldSentence: '有些人，不合适就是不合适。',
+      probability: 0.35,
+    },
+    {
+      id: 'ending_awkward',
+      sceneId: 'blind_date',
+      type: 'awkward',
+      name: '被父母混合双打',
+      description: '双方父母都在隔壁桌！大型社死现场。',
+      goldSentence: '相亲有风险，投资需谨慎。',
+      probability: 0.25,
+    },
+  ],
+
+  // 用回第一版结局
+  first_version: [
+    {
+      id: 'ending_perfect',
+      sceneId: 'first_version',
+      type: 'perfect',
+      name: '说服甲方',
+      description: '你成功说服甲方，第一版确实最好，节省了大量时间。',
+      goldSentence: '专业的人，做专业的事。',
+      probability: 0.15,
+    },
+    {
+      id: 'ending_good',
+      sceneId: 'first_version',
+      type: 'good',
+      name: '默默接受',
+      description: '虽然无奈，但你还是接受了。成年人嘛。',
+      goldSentence: '成年人的世界，没有容易二字。',
+      probability: 0.30,
+    },
+    {
+      id: 'ending_normal',
+      sceneId: 'first_version',
+      type: 'normal',
+      name: '继续改第13版',
+      description: '你开始了第13版的修改。',
+      goldSentence: '甲方虐我千百遍，我待甲方如初恋。',
+      probability: 0.35,
+    },
+    {
+      id: 'ending_bad',
+      sceneId: 'first_version',
+      type: 'bad',
+      name: '失业',
+      description: '你终于忍不住了："老子不干了！"',
+      goldSentence: '世界这么大，我想去看看。',
+      probability: 0.20,
+    },
+  ],
+};
+
+// 场景2：相亲翻车
+blind_date: {
+  id: 'blind_date',
+  name: '相亲翻车',
+  description: '相亲对象居然是前任！更尴尬的是...',
+  icon: '💔',
+  color: '#FF6B6B',
+  playCount: 18234,
+  rating: 4.9,
+  endingCount: 4,
+  estimatedTime: 30,
+  tags: ['尴尬', '前任', '短剧'],
+  startStepId: 'start',
+  steps: {
+    'start': {
+      id: 'start',
+      content: '你推开咖啡厅的门，准备迎接今天的相亲。等等...坐在窗边的那个人，怎么这么眼熟？',
+      choices: [
+        { id: 'A', text: '转身就跑', resultText: '你想转身逃跑...', nextStepId: 'step1_a' },
+        { id: 'B', text: '硬着头皮上', resultText: '你深呼吸走了过去...', nextStepId: 'step1_b' },
+        { id: 'C', text: '假装打电话', resultText: '你假装打电话...', nextStepId: 'step1_c' },
+        { id: 'D', text: '仔细确认', resultText: '你揉了揉眼睛...', nextStepId: 'step1_d' },
+      ],
+    },
+    'step1_a': {
+      id: 'step1_a',
+      content: '你已经转身，但门被服务员挡住了。更糟的是，她已经看到你了。',
+      choices: [
+        { id: 'A', text: '说是路人', resultText: '你说是路过...', nextStepId: 'step2_a1' },
+        { id: 'B', text: '尴尬挥手', resultText: '你尴尬地挥了挥手...', nextStepId: 'step2_a2' },
+        { id: 'C', text: '说走错了', resultText: '你说走错地方了...', nextStepId: 'step2_a3' },
+        { id: 'D', text: '原地愣住', resultText: '你僵在原地...', nextStepId: 'step2_a4' },
+      ],
+    },
+    'step1_b': {
+      id: 'step1_b',
+      content: '"好久不见。"你们异口同声。气氛瞬间凝固。',
+      choices: [
+        { id: 'A', text: '问你也来相亲？', resultText: '你问她怎么也在这...', nextStepId: 'ending_normal' },
+        { id: 'B', text: '说是巧合', resultText: '你说是巧合...', nextStepId: 'ending_awkward' },
+        { id: 'C', text: '坐下来聊聊', resultText: '你坐了下来...', nextStepId: 'ending_good' },
+        { id: 'D', text: '找个借口离开', resultText: '你找了个借口...', nextStepId: 'ending_awkward' },
+      ],
+    },
+    'step1_c': {
+      id: 'step1_c',
+      content: '你假装打电话，但里面传来的是："妈妈问我为什么跪着玩手机..."',
+      choices: [
+        { id: 'A', text: '挂掉电话', resultText: '你赶紧挂掉...', nextStepId: 'step2_c1' },
+        { id: 'B', text: '继续演', resultText: '你继续演...', nextStepId: 'step2_c2' },
+        { id: 'C', text: '静音跑路', resultText: '你静音跑路...', nextStepId: 'ending_awkward' },
+      ],
+    },
+    'step1_d': {
+      id: 'step1_d',
+      content: '没错，就是她。你的前任。更糟糕的是，她也看到你了。',
+      choices: [
+        { id: 'A', text: '镇定打招呼', resultText: '你镇定地打招呼...', nextStepId: 'ending_good' },
+        { id: 'B', text: '假装没看到', resultText: '你假装没看到...', nextStepId: 'ending_normal' },
+        { id: 'C', text: '落荒而逃', resultText: '你撒腿就跑...', nextStepId: 'ending_awkward' },
+        { id: 'D', text: '上前确认', resultText: '你走过去确认...', nextStepId: 'ending_bad' },
+      ],
+    },
+    'step2_a1': {
+      id: 'step2_a1',
+      content: '"你以为我是傻子吗？"她冷笑一声。你的相亲彻底失败了。',
+      choices: [
+        { id: 'A', text: '道歉', resultText: '你连忙道歉...', nextStepId: 'ending_awkward' },
+        { id: 'B', text: '沉默', resultText: '你沉默了...', nextStepId: 'ending_bad' },
+      ],
+    },
+    'step2_a2': {
+      id: 'step2_a2',
+      content: '"你也是来相亲的？"她笑着问。你尴尬地点点头。',
+      choices: [
+        { id: 'A', text: '说是', resultText: '你说是的...', nextStepId: 'ending_normal' },
+        { id: 'B', text: '说不是', resultText: '你说不是...', nextStepId: 'ending_awkward' },
+      ],
+    },
+  },
+},
+
+// 场景3：用回第一版
+first_version: {
+  id: 'first_version',
+  name: '用回第一版',
+  description: '甲方说"还是用回第一版吧"...',
+  icon: '💼',
+  color: '#4ECDC4',
+  playCount: 34521,
+  rating: 4.7,
+  endingCount: 4,
+  estimatedTime: 30,
+  tags: ['职场', '甲方', '短剧'],
+  startStepId: 'start',
+  steps: {
+    'start': {
+      id: 'start',
+      content: '周五晚上11点，甲方爸爸发来消息："还是用回第一版吧。"你盯着屏幕，深吸一口气。',
+      choices: [
+        { id: 'A', text: '好的收到', resultText: '你回复"好的"...', nextStepId: 'step1_a' },
+        { id: 'B', text: '询问原因', resultText: '你问为什么...', nextStepId: 'step1_b' },
+        { id: 'C', text: '表达不满', resultText: '你忍不住吐槽...', nextStepId: 'step1_c' },
+        { id: 'D', text: '假装没看到', resultText: '你假装没看到...', nextStepId: 'step1_d' },
+      ],
+    },
+    'step1_a': {
+      id: 'step1_a',
+      content: '"好的"发送成功。你开始默默改回第一版。12年的青春，就这样结束了。',
+      choices: [
+        { id: 'A', text: '默默接受', resultText: '你默默接受了...', nextStepId: 'ending_normal' },
+        { id: 'B', text: '发朋友圈吐槽', resultText: '你发了条朋友圈...', nextStepId: 'ending_bad' },
+        { id: 'C', text: '周末再改', resultText: '你决定周末再改...', nextStepId: 'ending_normal' },
+        { id: 'D', text: '提出建议', resultText: '你提出了优化建议...', nextStepId: 'ending_good' },
+      ],
+    },
+    'step1_b': {
+      id: 'step1_b',
+      content: '"没什么原因，就是感觉第一版好。"甲方如是说。你压抑着怒火。',
+      choices: [
+        { id: 'A', text: '好的没问题', resultText: '你接受了...', nextStepId: 'ending_normal' },
+        { id: 'B', text: '说明改版成本', resultText: '你说明了成本...', nextStepId: 'ending_good' },
+        { id: 'C', text: '直接开怼', resultText: '你忍不住了...', nextStepId: 'ending_bad' },
+      ],
+    },
+    'step1_c': {
+      id: 'step1_c',
+      content: '"这已经是我们第13版了，您能明确说明需求吗？"你颤抖着发出这句话。',
+      choices: [
+        { id: 'A', text: '等待回复', resultText: '你等待回复...', nextStepId: 'ending_bad' },
+        { id: 'B', text: '主动打电话', resultText: '你打了电话过去...', nextStepId: 'ending_good' },
+        { id: 'C', text: '撤回消息', resultText: '你撤回了消息...', nextStepId: 'ending_awkward' },
+      ],
+    },
+    'step1_d': {
+      id: 'step1_d',
+      content: '周一早上，甲方消息："周末怎么没改？"你愣住了。',
+      choices: [
+        { id: 'A', text: '道歉改', resultText: '你连忙道歉...', nextStepId: 'ending_normal' },
+        { id: 'B', text: '说明没看到', resultText: '你说没看到...', nextStepId: 'ending_bad' },
+        { id: 'C', text: '说周末有灵感', resultText: '你说周末有灵感...', nextStepId: 'ending_awkward' },
+      ],
+    },
+  },
 };
 
 // 辅助函数
