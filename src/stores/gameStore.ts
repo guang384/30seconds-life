@@ -193,29 +193,58 @@ async function generateStory(sceneId: string, choices: any[], lastChoice: any, e
   if (!scene) return;
   
   // 构建prompt
-  const sceneNames: Record<string, string> = {
-    elevator: '电梯惊魂',
-    blind_date: '相亲翻车',
-    first_version: '用回第一版',
+  const sceneConfig: Record<string, { name: string; style: string }> = {
+    elevator: { 
+      name: '电梯惊魂', 
+      style: '紧张心跳、浪漫氛围、暗恋的悸动' 
+    },
+    blind_date: { 
+      name: '相亲翻车', 
+      style: '尴尬社死、前任相遇、哭笑不得' 
+    },
+    first_version: { 
+      name: '用回第一版', 
+      style: '职场无奈、甲方的无理需求、成年人的崩溃' 
+    },
   };
   
-  let prompt = `请根据以下信息，用100字以内生成一个幽默又有点感人的小故事：\n\n`;
-  prompt += `场景：${sceneNames[sceneId] || scene.name}\n`;
-  prompt += `用户的选择：\n`;
+  const endingTypeConfig: Record<string, { tone: string; focus: string }> = {
+    perfect: { tone: '温暖感人、甜蜜幸福', focus: '突出happy ending的美好' },
+    good: { tone: '温馨愉快、略带感慨', focus: '展现积极的结果' },
+    normal: { tone: '平淡真实、略带自嘲', focus: '真实感强' },
+    awkward: { tone: '尴尬搞笑、自嘲解围', focus: '突出尴尬场面' },
+    bad: { tone: '无奈自嘲、苦中作乐', focus: '展现悲剧但不失幽默' },
+  };
   
-  choices.forEach((c) => {
+  const sceneCfg = sceneConfig[sceneId] || { name: scene.name, style: '普通' };
+  const endingType = endingTypeConfig[ending.type] || { tone: '普通', focus: '正常叙事' };
+  
+  let prompt = `请为「${sceneCfg.name}」生成一个${endingType.tone}的短故事（约100字）。\n`;
+  prompt += `风格要求：${sceneCfg.style}。故事${endingType.focus}。\n\n`;
+  
+  // 按故事线组织
+  prompt += `【故事线】\n`;
+  choices.forEach((c, index) => {
     const step = getSceneStep(sceneId, c.stepId);
     if (step) {
       const choice = step.choices.find((x: any) => x.id === c.choice);
       if (choice) {
-        prompt += `- ${choice.text}（内心：${choice.resultText.replace(/你/g, '我')}）\n`;
+        prompt += `${step.content}\n→ ${choice.resultText.replace(/你/g, '我')}\n\n`;
       }
     }
   });
   
-  prompt += `\n结局：${ending.name}\n`;
-  prompt += `金句：${ending.goldSentence}\n`;
-  prompt += `\n请用第一人称"我"讲述这个故事，语言要轻松幽默，最后一句话要用金句收尾。不要太长，控制在100字以内。`;
+  prompt += `【核心金句】${ending.goldSentence}\n`;
+  prompt += `\n【写作要求】\n`;
+  prompt += `1. 用第一人称"我"讲述\n`;
+  prompt += `2. 把上面的片段串联成一个自然的完整故事\n`;
+  prompt += `3. 故事主旨暗合金句，不需要在结尾重复金句\n`;
+  prompt += `4. 语言轻松幽默，有起承转合\n`;
+  prompt += `5. 控制在100字左右，不要太长\n`;
+  
+  console.log('=== GameStore LLM Story Generation ===');
+  console.log('Scene:', sceneCfg.name, '| Ending:', ending.name);
+  console.log('Prompt:', prompt);
   
   // 调用LLM API
   try {
@@ -229,6 +258,7 @@ async function generateStory(sceneId: string, choices: any[], lastChoice: any, e
     
     if (response.ok) {
       const data = await response.json();
+      console.log('LLM Response:', data.story);
       if (data.story) {
         // 存储到 localStorage，供结果页使用
         if (typeof window !== 'undefined') {

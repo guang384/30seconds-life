@@ -12,9 +12,13 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: '缺少prompt' }, { status: 400 });
     }
     
+    console.log('=== API Request ===');
+    console.log('Prompt length:', prompt.length);
+    console.log('Prompt:', prompt);
+    
     // 如果没有配置API key，返回一个示例故事
     if (!DASHSCOPE_API_KEY) {
-      // 使用简单规则生成故事作为fallback
+      console.log('No API key, using fallback');
       const simpleStory = generateSimpleStory(prompt);
       return NextResponse.json({ story: simpleStory });
     }
@@ -52,8 +56,13 @@ export async function POST(request: NextRequest) {
     // 提取故事文本
     const story = data.output?.text || data.output?.choices?.[0]?.message?.content || '';
     
+    console.log('=== API Response ===');
+    console.log('Raw story:', story);
+    
     // 清理故事文本（去掉可能的思考过程）
     const cleanStory = story.replace(/^[\s\S]*?以下是[\s\S]*?：\n?/g, '').trim();
+    
+    console.log('Cleaned story:', cleanStory);
     
     return NextResponse.json({ story: cleanStory || generateSimpleStory(prompt) });
     
