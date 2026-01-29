@@ -192,6 +192,19 @@ async function generateStory(sceneId: string, choices: any[], lastChoice: any, e
   const scene = scenes[sceneId];
   if (!scene) return;
   
+  console.log('=== generateStory called ===');
+  console.log('sceneId:', sceneId);
+  console.log('choices count:', choices.length);
+  console.log('lastChoice:', lastChoice);
+  console.log('ending:', ending.name);
+  
+  // 打印每个选择
+  choices.forEach((c, i) => {
+    const step = getSceneStep(sceneId, c.stepId);
+    const choice = step?.choices.find((x: any) => x.id === c.choice);
+    console.log(`Choice ${i + 1}: step=${c.stepId}, choice=${c.choice}, text=${choice?.text || '?'}`);
+  });
+  
   // 构建prompt
   const sceneConfig: Record<string, { name: string; style: string }> = {
     elevator: { 
@@ -224,15 +237,31 @@ async function generateStory(sceneId: string, choices: any[], lastChoice: any, e
   
   // 按故事线组织
   prompt += `【故事线】\n`;
-  choices.forEach((c, index) => {
-    const step = getSceneStep(sceneId, c.stepId);
+  
+  // 遍历所有选择，包括最后一个选择后的场景
+  for (let i = 0; i < choices.length; i++) {
+    const choiceRecord = choices[i];
+    const step = getSceneStep(sceneId, choiceRecord.stepId);
     if (step) {
-      const choice = step.choices.find((x: any) => x.id === c.choice);
+      const choice = step.choices.find((x: any) => x.id === choiceRecord.choice);
       if (choice) {
-        prompt += `${step.content}\n→ ${choice.resultText.replace(/你/g, '我')}\n\n`;
+        // 当前场景
+        prompt += `${step.content}\n`;
+        // 选项 + 内心描述
+        prompt += `选项${choice.id}：${choice.text}\n`;
+        prompt += `内心：${choice.resultText.replace(/你/g, '我')}\n\n`;
+        
+        // 如果不是最后一个选择，显示下一个场景
+        if (i < choices.length - 1 && choice.nextStepId && !choice.nextStepId.startsWith('ending_')) {
+          const nextStep = getSceneStep(sceneId, choice.nextStepId);
+          if (nextStep) {
+            prompt += `↓\n`;
+            prompt += `下一场景：${nextStep.content}\n\n`;
+          }
+        }
       }
     }
-  });
+  }
   
   prompt += `【核心金句】${ending.goldSentence}\n`;
   prompt += `\n【写作要求】\n`;

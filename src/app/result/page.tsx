@@ -164,6 +164,10 @@ export default function ResultPage() {
         return;
       }
       
+      console.log('=== handleOpenShare ===');
+      console.log('choices count:', choices.length);
+      console.log('choices:', choices);
+      
       setIsGeneratingStory(true);
       
       // 构建prompt
@@ -213,15 +217,31 @@ export default function ResultPage() {
       
       // 按故事线组织
       prompt += `【故事线】\n`;
-      choices.forEach((choiceRecord, index) => {
+      
+      // 遍历所有选择，包括最后一个选择后的场景
+      for (let i = 0; i < choices.length; i++) {
+        const choiceRecord = choices[i];
         const step = getSceneStep(gameResult.sceneId, choiceRecord.stepId);
         if (step) {
           const selectedChoice = step.choices.find(c => c.id === choiceRecord.choice);
           if (selectedChoice) {
-            prompt += `${step.content}\n→ ${selectedChoice.resultText.replace(/你/g, '我')}\n\n`;
+            // 当前场景
+            prompt += `${step.content}\n`;
+            // 选项 + 内心描述
+            prompt += `选项${selectedChoice.id}：${selectedChoice.text}\n`;
+            prompt += `内心：${selectedChoice.resultText.replace(/你/g, '我')}\n\n`;
+            
+            // 如果不是最后一个选择，显示下一个场景
+            if (i < choices.length - 1 && selectedChoice.nextStepId && !selectedChoice.nextStepId.startsWith('ending_')) {
+              const nextStep = getSceneStep(gameResult.sceneId, selectedChoice.nextStepId);
+              if (nextStep) {
+                prompt += `↓\n`;
+                prompt += `下一场景：${nextStep.content}\n\n`;
+              }
+            }
           }
         }
-      });
+      }
       
       prompt += `【核心金句】${gameResult.ending.goldSentence}\n`;
       prompt += `\n【写作要求】\n`;

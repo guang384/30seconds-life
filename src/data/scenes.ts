@@ -192,17 +192,17 @@ export const scenes: Record<string, Scene> = {
       },
       'step1_b': {
         id: 'step1_b',
-        content: '"好久不见。"你们异口同声。气氛瞬间凝固。',
+        content: '"好久不见。"你们异口同声。气氛瞬间凝固。咖啡师端来两杯咖啡，你们的。',
         choices: [
-          { id: 'A', text: '问你也来相亲？', resultText: '你问她怎么也在这...', nextStepId: 'ending_normal' },
-          { id: 'B', text: '说是巧合', resultText: '你说是巧合...', nextStepId: 'ending_awkward' },
-          { id: 'C', text: '坐下来聊聊', resultText: '你坐了下来...', nextStepId: 'ending_good' },
-          { id: 'D', text: '找个借口离开', resultText: '你找了个借口...', nextStepId: 'ending_awkward' },
+          { id: 'A', text: '问你也来相亲？', resultText: '你问她怎么也在这...', nextStepId: 'step2_b1' },
+          { id: 'B', text: '说是巧合', resultText: '你说是巧合...', nextStepId: 'step2_b2' },
+          { id: 'C', text: '坐下来聊聊', resultText: '你坐了下来...', nextStepId: 'step2_b3' },
+          { id: 'D', text: '找个借口离开', resultText: '你找了个借口...', nextStepId: 'step2_b4' },
         ],
       },
       'step1_c': {
         id: 'step1_c',
-        content: '你假装打电话，但里面传来的是："妈妈问我为什么跪着玩手机..."',
+        content: '你假装打电话，但里面传来的是："妈妈问我为什么跪着玩手机..."全咖啡厅都听见了。',
         choices: [
           { id: 'A', text: '挂掉电话', resultText: '你赶紧挂掉...', nextStepId: 'step2_c1' },
           { id: 'B', text: '继续演', resultText: '你继续演...', nextStepId: 'step2_c2' },
@@ -211,10 +211,10 @@ export const scenes: Record<string, Scene> = {
       },
       'step1_d': {
         id: 'step1_d',
-        content: '没错，就是她。你的前任。更糟糕的是，她也看到你了。',
+        content: '没错，就是她。你的前任。更糟糕的是，双方父母都在隔壁桌打麻将。',
         choices: [
-          { id: 'A', text: '镇定打招呼', resultText: '你镇定地打招呼...', nextStepId: 'ending_good' },
-          { id: 'B', text: '假装没看到', resultText: '你假装没看到...', nextStepId: 'ending_normal' },
+          { id: 'A', text: '镇定打招呼', resultText: '你镇定地打招呼...', nextStepId: 'step2_d1' },
+          { id: 'B', text: '假装没看到', resultText: '你假装没看到...', nextStepId: 'step2_d2' },
           { id: 'C', text: '落荒而逃', resultText: '你撒腿就跑...', nextStepId: 'ending_awkward' },
           { id: 'D', text: '上前确认', resultText: '你走过去确认...', nextStepId: 'ending_bad' },
         ],
@@ -235,6 +235,76 @@ export const scenes: Record<string, Scene> = {
           { id: 'B', text: '说不是', resultText: '你说不是...', nextStepId: 'ending_awkward' },
         ],
       },
+      // 新增步骤
+      'step2_b1': {
+        id: 'step2_b1',
+        content: '"对啊，你呢？"她反问你。你一时不知如何回答。空气凝固了三秒。',
+        choices: [
+          { id: 'A', text: '我也是', resultText: '你说是的...', nextStepId: 'step3_b1' },
+          { id: 'B', text: '路过', resultText: '你说路过...', nextStepId: 'step3_b2' },
+          { id: 'C', text: '开玩笑', resultText: '你开了个玩笑...', nextStepId: 'step3_b3' },
+        ],
+      },
+      'step3_b1': {
+        id: 'step3_b1',
+        content: '"这么巧..."她低下头搅动咖啡。你们都知道这是命运的安排。',
+        choices: [
+          { id: 'A', text: '说缘分', resultText: '你说是缘分...', nextStepId: 'ending_good' },
+          { id: 'B', text: '沉默', resultText: '你沉默了...', nextStepId: 'ending_normal' },
+          { id: 'C', text: '问她意见', resultText: '你问她怎么想...', nextStepId: 'ending_perfect' },
+        ],
+      },
+      'step3_b2': {
+        id: 'step3_b2',
+        content: '"这么巧？"她的眼神意味深长。你感觉心跳加速。',
+        choices: [
+          { id: 'A', text: '坐下聊聊', resultText: '你坐下了...', nextStepId: 'ending_good' },
+          { id: 'B', text: '找借口走', resultText: '你找借口走了...', nextStepId: 'ending_awkward' },
+        ],
+      },
+      'step3_b3': {
+        id: 'step3_b3',
+        content: '你开了个玩笑，她笑了。气氛突然轻松了很多。',
+        choices: [
+          { id: 'A', text: '继续聊', resultText: '你们继续聊...', nextStepId: 'ending_good' },
+          { id: 'B', text: '要联系方式', resultText: '你要了联系方式...', nextStepId: 'ending_perfect' },
+          { id: 'C', text: '尴尬告别', resultText: '你尴尬告别...', nextStepId: 'ending_normal' },
+        ],
+      },
+      'step2_b2': {
+        id: 'step2_b2',
+        content: '"这么巧？"她的眼神意味深长。你感觉心跳加速。',
+        choices: [
+          { id: 'A', text: '坐下聊聊', resultText: '你坐下了...', nextStepId: 'step3_b4' },
+          { id: 'B', text: '找借口走', resultText: '你找借口走了...', nextStepId: 'ending_awkward' },
+        ],
+      },
+      'step3_b4': {
+        id: 'step3_b4',
+        content: '你们坐了下来，回忆起当年的点点滴滴。气氛逐渐轻松。',
+        choices: [
+          { id: 'A', text: '复合', resultText: '你提出复合...', nextStepId: 'ending_perfect' },
+          { id: 'B', text: '重新认识', resultText: '你决定重新认识...', nextStepId: 'ending_good' },
+          { id: 'C', text: '尴尬告别', resultText: '你尴尬告别...', nextStepId: 'ending_normal' },
+        ],
+      },
+      'step2_b3': {
+        id: 'step2_b3',
+        content: '你们坐了下来，回忆起当年的点点滴滴。气氛逐渐轻松。',
+        choices: [
+          { id: 'A', text: '复合', resultText: '你提出复合...', nextStepId: 'ending_perfect' },
+          { id: 'B', text: '重新认识', resultText: '你决定重新认识...', nextStepId: 'ending_good' },
+          { id: 'C', text: '尴尬告别', resultText: '你尴尬告别...', nextStepId: 'ending_normal' },
+        ],
+      },
+      'step2_b4': {
+        id: 'step2_b4',
+        content: '"其实..."她叫住了你。你回头，看到她复杂的眼神。',
+        choices: [
+          { id: 'A', text: '回去坐下', resultText: '你坐了回去...', nextStepId: 'ending_good' },
+          { id: 'B', text: '快步离开', resultText: '你快步离开...', nextStepId: 'ending_awkward' },
+        ],
+      },
       'step2_c1': {
         id: 'step2_c1',
         content: '电话挂了，但她的目光一直追着你。你无处可逃。',
@@ -249,6 +319,23 @@ export const scenes: Record<string, Scene> = {
         choices: [
           { id: 'A', text: '说很顺利', resultText: '你只能说很顺利...', nextStepId: 'ending_awkward' },
           { id: 'B', text: '挂掉跑路', resultText: '你挂掉就跑...', nextStepId: 'ending_bad' },
+        ],
+      },
+      'step2_d1': {
+        id: 'step2_d1',
+        content: '双方父母看到了你们，气氛变得更加微妙。',
+        choices: [
+          { id: 'A', text: '大方介绍', resultText: '你大方介绍...', nextStepId: 'ending_perfect' },
+          { id: 'B', text: '找借口拉走', resultText: '你找借口拉走她...', nextStepId: 'ending_good' },
+          { id: 'C', text: '原地尴尬', resultText: '你原地尴尬...', nextStepId: 'ending_awkward' },
+        ],
+      },
+      'step2_d2': {
+        id: 'step2_d2',
+        content: '你假装没看到，但她已经走过来了。',
+        choices: [
+          { id: 'A', text: '打招呼', resultText: '你打了个招呼...', nextStepId: 'ending_normal' },
+          { id: 'B', text: '逃跑', resultText: '你撒腿就跑...', nextStepId: 'ending_awkward' },
         ],
       },
     },
@@ -280,39 +367,120 @@ export const scenes: Record<string, Scene> = {
       },
       'step1_a': {
         id: 'step1_a',
-        content: '"好的"发送成功。你开始默默改回第一版。12年的青春，就这样结束了。',
+        content: '"好的"发送成功。你开始默默改回第一版。改着改着，你突然意识到：这已经是第12版了。',
         choices: [
-          { id: 'A', text: '默默接受', resultText: '你默默接受了...', nextStepId: 'ending_normal' },
+          { id: 'A', text: '继续改', resultText: '你继续改...', nextStepId: 'step2_a' },
           { id: 'B', text: '发朋友圈吐槽', resultText: '你发了条朋友圈...', nextStepId: 'ending_bad' },
-          { id: 'C', text: '周末再改', resultText: '你决定周末再改...', nextStepId: 'ending_normal' },
+          { id: 'C', text: '问甲方', resultText: '你问甲方...', nextStepId: 'step2_b' },
           { id: 'D', text: '提出建议', resultText: '你提出了优化建议...', nextStepId: 'ending_good' },
         ],
       },
       'step1_b': {
         id: 'step1_b',
-        content: '"没什么原因，就是感觉第一版好。"甲方如是说。你压抑着怒火。',
+        content: '"没什么原因，就是感觉第一版好。"甲方如是说。你压抑着怒火，试图讲道理。',
         choices: [
-          { id: 'A', text: '好的没问题', resultText: '你接受了...', nextStepId: 'ending_normal' },
-          { id: 'B', text: '说明改版成本', resultText: '你说明了成本...', nextStepId: 'ending_good' },
+          { id: 'A', text: '说明成本', resultText: '你说明改版成本...', nextStepId: 'step2_c' },
+          { id: 'B', text: '好的没问题', resultText: '你接受了...', nextStepId: 'step2_d' },
           { id: 'C', text: '直接开怼', resultText: '你忍不住了...', nextStepId: 'ending_bad' },
         ],
       },
       'step1_c': {
         id: 'step1_c',
-        content: '"这已经是我们第13版了，您能明确说明需求吗？"你颤抖着发出这句话。',
+        content: '"这已经是我们第13版了，您能明确说明需求吗？"你颤抖着发出这句话。甲方已读不回。',
         choices: [
-          { id: 'A', text: '等待回复', resultText: '你等待回复...', nextStepId: 'ending_bad' },
+          { id: 'A', text: '等待回复', resultText: '你等待回复...', nextStepId: 'step2_e' },
           { id: 'B', text: '主动打电话', resultText: '你打了电话过去...', nextStepId: 'ending_good' },
           { id: 'C', text: '撤回消息', resultText: '你撤回了消息...', nextStepId: 'ending_awkward' },
         ],
       },
       'step1_d': {
         id: 'step1_d',
-        content: '周一早上，甲方消息："周末怎么没改？"你愣住了。',
+        content: '周六早上，甲方消息："周末怎么没改？"你愣住了，这才想起自己根本没有改。',
         choices: [
-          { id: 'A', text: '道歉改', resultText: '你连忙道歉...', nextStepId: 'ending_normal' },
-          { id: 'B', text: '说明没看到', resultText: '你说没看到...', nextStepId: 'ending_bad' },
-          { id: 'C', text: '说周末有灵感', resultText: '你说周末有灵感...', nextStepId: 'ending_awkward' },
+          { id: 'A', text: '道歉并承诺', resultText: '你连忙道歉...', nextStepId: 'step2_f' },
+          { id: 'B', text: '说明没看到', resultText: '你说没看到...', nextStepId: 'step2_g' },
+          { id: 'C', text: '说周末有灵感', resultText: '你说周末有灵感...', nextStepId: 'step2_h' },
+        ],
+      },
+      'step2_f': {
+        id: 'step2_f',
+        content: '你承诺周一交。甲方秒回："周五就要。"你发现这周有7天。',
+        choices: [
+          { id: 'A', text: '通宵改', resultText: '你通宵改...', nextStepId: 'ending_normal' },
+          { id: 'B', text: '说明困难', resultText: '你说明困难...', nextStepId: 'ending_good' },
+          { id: 'C', text: '拒绝', resultText: '你拒绝了...', nextStepId: 'ending_bad' },
+        ],
+      },
+      'step2_g': {
+        id: 'step2_g',
+        content: '甲方回复："我周五发的，你周六没看到？"你无言以对。',
+        choices: [
+          { id: 'A', text: '道歉', resultText: '你道歉...', nextStepId: 'ending_normal' },
+          { id: 'B', text: '解释', resultText: '你解释了...', nextStepId: 'ending_awkward' },
+          { id: 'C', text: '开摆', resultText: '你开摆了...', nextStepId: 'ending_bad' },
+        ],
+      },
+      'step2_h': {
+        id: 'step2_h',
+        content: '甲方说："灵感不能当饭吃，周一交。"你默默流泪。',
+        choices: [
+          { id: 'A', text: '好的', resultText: '你接受了...', nextStepId: 'ending_normal' },
+          { id: 'B', text: '吐槽', resultText: '你吐槽了...', nextStepId: 'ending_bad' },
+          { id: 'C', text: '离职', resultText: '你离职了...', nextStepId: 'ending_perfect' },
+        ],
+      },
+      // 第二步
+      'step2_a': {
+        id: 'step2_a',
+        content: '你改到凌晨2点，终于改完了。甲方回复："还是第一版好。"你沉默了。',
+        choices: [
+          { id: 'A', text: '默默接受', resultText: '你默默接受了...', nextStepId: 'ending_normal' },
+          { id: 'B', text: '提出建议', resultText: '你提出建议...', nextStepId: 'ending_good' },
+          { id: 'C', text: '发疯', resultText: '你崩溃了...', nextStepId: 'ending_bad' },
+        ],
+      },
+      'step2_b': {
+        id: 'step2_b',
+        content: '你鼓起勇气问甲方："可以不改吗？"甲方秒回："不行。"',
+        choices: [
+          { id: 'A', text: '接受现实', resultText: '你接受了...', nextStepId: 'ending_normal' },
+          { id: 'B', text: '继续争取', resultText: '你继续争取...', nextStepId: 'ending_good' },
+          { id: 'C', text: '开摆', resultText: '你开摆了...', nextStepId: 'ending_awkward' },
+        ],
+      },
+      'step2_c': {
+        id: 'step2_c',
+        content: '你发了一段小作文说明改版成本。甲方回复："我不懂技术，你看着办吧。"',
+        choices: [
+          { id: 'A', text: '好的收到', resultText: '你回复好的...', nextStepId: 'ending_normal' },
+          { id: 'B', text: '坚持建议', resultText: '你坚持建议...', nextStepId: 'ending_good' },
+          { id: 'C', text: '怼回去', resultText: '你怼回去了...', nextStepId: 'ending_bad' },
+        ],
+      },
+      'step2_d': {
+        id: 'step2_d',
+        content: '你接受了。改完发给甲方，甲方说："还是用回第一版吧。"',
+        choices: [
+          { id: 'A', text: '好的', resultText: '你接受了...', nextStepId: 'ending_normal' },
+          { id: 'B', text: '问为什么', resultText: '你问为什么...', nextStepId: 'ending_awkward' },
+        ],
+      },
+      'step2_e': {
+        id: 'step2_e',
+        content: '等了半小时，甲方终于回复："用回第一版吧。"你吐血。',
+        choices: [
+          { id: 'A', text: '好的', resultText: '你接受了...', nextStepId: 'ending_normal' },
+          { id: 'B', text: '开怼', resultText: '你开怼了...', nextStepId: 'ending_bad' },
+          { id: 'C', text: '哭诉', resultText: '你哭诉了...', nextStepId: 'ending_good' },
+        ],
+      },
+      'step2_f': {
+        id: 'step2_f',
+        content: '你承诺周一交。甲方说："周五就要。"你发现这周有7天。',
+        choices: [
+          { id: 'A', text: '通宵改', resultText: '你通宵改...', nextStepId: 'ending_normal' },
+          { id: 'B', text: '说明困难', resultText: '你说明困难...', nextStepId: 'ending_good' },
+          { id: 'C', text: '拒绝', resultText: '你拒绝了...', nextStepId: 'ending_bad' },
         ],
       },
     },
