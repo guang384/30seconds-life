@@ -129,9 +129,12 @@ export default function ResultPage() {
     ? `https://30second.life/s/${gameResult.sceneId}` 
     : 'https://30second.life';
   
-  // 复制链接
-  const copyLink = async () => {
-    await navigator.clipboard.writeText(shareUrl);
+  // 复制故事+链接
+  const copyStory = async () => {
+    const story = generatedStory || generateStoryReview();
+    const sceneName = scenes[gameResult?.sceneId || 'elevator']?.name || '电梯惊魂';
+    const text = `🎮 30秒人生 | ${sceneName}\n\n${story}\n\n"${gameResult?.ending.goldSentence}"\n\n👉 你的30秒人生是什么体验？\n🔗 ${shareUrl}`;
+    await navigator.clipboard.writeText(text);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -288,7 +291,7 @@ export default function ResultPage() {
           >
             {/* 标题 */}
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-xl font-bold text-white">分享你的故事</h3>
+              <h3 className="text-xl font-bold text-white">🎭  我的30秒人生</h3>
               <button
                 onClick={() => setShowShareModal(false)}
                 className="text-gray-400 hover:text-white text-2xl"
@@ -297,12 +300,11 @@ export default function ResultPage() {
               </button>
             </div>
             
-            {/* 个性化故事回顾 */}
-            <div className="bg-[#1A1A2E] rounded-xl p-4 mb-4 max-h-64 overflow-y-auto">
-              <div className="text-xs text-gray-500 mb-2">📖 我的故事</div>
+            {/* 故事回顾 */}
+            <div className="bg-[#1A1A2E] rounded-xl p-4 mb-4 max-h-48 overflow-y-auto">
               {isGeneratingStory ? (
-                <div className="text-[#4ECDC4] text-sm animate-pulse">
-                  🤖 AI正在生成你的专属故事...
+                <div className="text-[#4ECDC4] text-sm animate-pulse text-center py-8">
+                  🤖 AI正在写你的故事...
                 </div>
               ) : generatedStory ? (
                 <div className="text-white text-sm leading-relaxed whitespace-pre-line">
@@ -316,41 +318,35 @@ export default function ResultPage() {
             </div>
             
             {/* 金句 */}
-            <div className="bg-gradient-to-r from-[#4ECDC4]/20 to-[#45B7AA]/10 rounded-xl p-4 mb-4">
-              <div className="text-[#4ECDC4] text-sm mb-1">📝 金句</div>
-              <div className="text-white font-medium italic">
+            <div className="bg-gradient-to-r from-[#4ECDC4]/20 to-[#45B7AA]/10 rounded-xl p-4 mb-4 border-l-4 border-[#4ECDC4]">
+              <div className="text-[#4ECDC4] text-xs font-bold mb-1 uppercase tracking-wider">✨ 最戳我的瞬间</div>
+              <div className="text-white font-medium italic text-sm">
                 "{gameResult?.ending.goldSentence}"
               </div>
             </div>
             
-            {/* 链接区域 */}
+            {/* 分享按钮 */}
             <div className="mb-4">
-              <div className="text-gray-400 text-sm mb-2">🔗 邀请链接</div>
-              <div className="flex gap-2">
-                <input
-                  type="text"
-                  value={shareUrl}
-                  readOnly
-                  className="flex-1 bg-[#1A1A2E] text-white text-sm px-4 py-3 rounded-xl outline-none"
-                />
-                <button
-                  onClick={copyLink}
-                  className={`px-4 py-3 rounded-xl font-medium transition-colors ${
-                    copied 
-                      ? 'bg-green-500 text-white' 
-                      : 'bg-[#4ECDC4] text-[#1A1A2E]'
-                  }`}
-                >
-                  {copied ? '✓ 已复制' : '复制'}
-                </button>
-              </div>
+              <button
+                onClick={copyStory}
+                className={`w-full py-4 rounded-xl font-bold text-lg transition-all transform hover:scale-[1.02] ${
+                  copied 
+                    ? 'bg-green-500 text-white' 
+                    : 'bg-gradient-to-r from-[#4ECDC4] to-[#45B7AA] text-[#1A1A2E]'
+                }`}
+              >
+                {copied ? '✓ 复制成功！快去分享给朋友吧~' : '🚀 一键分享到朋友圈'}
+              </button>
             </div>
             
             {/* 召唤语 */}
-            <div className="text-center mb-4">
-              <div className="text-3xl mb-2">👇</div>
-              <div className="text-[#4ECDC4] font-bold text-lg">
-                和我一起玩吧！
+            <div className="text-center mb-6">
+              <div className="text-2xl mb-2 animate-bounce">👇</div>
+              <div className="text-white font-medium">
+                你也来试试<span className="text-[#4ECDC4] font-bold">30秒人生</span>
+              </div>
+              <div className="text-gray-500 text-xs mt-1">
+                你的故事，由你的选择决定
               </div>
             </div>
             
@@ -358,31 +354,38 @@ export default function ResultPage() {
             <div className="flex justify-center gap-4">
               <button
                 onClick={() => {
-                  const text = `🎮 30秒人生 - ${scenes[gameResult?.sceneId || 'elevator']?.name}\n\n${gameResult?.ending.goldSentence}\n\n🔗 ${shareUrl}`;
+                  const text = `🎮 30秒人生\n\n${scenes[gameResult?.sceneId || 'elevator']?.name}\n"${gameResult?.ending.goldSentence}"\n\n你的30秒人生是什么体验？👇\n🔗 ${shareUrl}`;
                   window.open(`https://service.weibo.com/share/share.php?url=${encodeURIComponent(shareUrl)}&title=${encodeURIComponent(text)}`, '_blank');
                 }}
-                className="w-12 h-12 bg-red-500/20 rounded-full flex items-center justify-center hover:bg-red-500/30 transition-colors"
+                className="w-12 h-12 bg-red-500/20 rounded-full flex items-center justify-center hover:bg-red-500/30 transition-all hover:scale-110"
               >
                 <span className="text-xl">📱</span>
               </button>
               <button
                 onClick={() => {
-                  const text = `🎮 30秒人生 - ${scenes[gameResult?.sceneId || 'elevator']?.name}\n\n${gameResult?.ending.goldSentence}\n\n🔗 ${shareUrl}`;
+                  const text = `🎮 30秒人生\n\n${scenes[gameResult?.sceneId || 'elevator']?.name}\n"${gameResult?.ending.goldSentence}"\n\n你的30秒人生是什么体验？👇\n🔗 ${shareUrl}`;
                   window.open(`https://connect.qq.com/widget/shareqq/index.html?url=${encodeURIComponent(shareUrl)}&title=${encodeURIComponent(text)}`, '_blank');
                 }}
-                className="w-12 h-12 bg-blue-500/20 rounded-full flex items-center justify-center hover:bg-blue-500/30 transition-colors"
+                className="w-12 h-12 bg-blue-500/20 rounded-full flex items-center justify-center hover:bg-blue-500/30 transition-all hover:scale-110"
               >
                 <span className="text-xl">💬</span>
               </button>
               <button
                 onClick={() => {
-                  const text = `🎮 30秒人生\n\n${scenes[gameResult?.sceneId || 'elevator']?.name} | ${gameResult?.ending.goldSentence}\n\n🔗 ${shareUrl}`;
+                  const text = `🎮 30秒人生\n\n${scenes[gameResult?.sceneId || 'elevator']?.name}\n"${gameResult?.ending.goldSentence}"\n\n你的30秒人生是什么体验？👇\n🔗 ${shareUrl}`;
                   window.open(`https://wx.qq.com/cgi-bin/mmwebwx-bin/webwxcheckurl?requrl=${encodeURIComponent(shareUrl)}`, '_blank');
                 }}
-                className="w-12 h-12 bg-green-500/20 rounded-full flex items-center justify-center hover:bg-green-500/30 transition-colors"
+                className="w-12 h-12 bg-green-500/20 rounded-full flex items-center justify-center hover:bg-green-500/30 transition-all hover:scale-110"
               >
                 <span className="text-xl">💚</span>
               </button>
+            </div>
+            
+            {/* 标签 */}
+            <div className="flex justify-center gap-2 mt-4 flex-wrap">
+              <span className="text-xs text-gray-500 bg-[#1A1A2E] px-3 py-1 rounded-full">#30秒人生</span>
+              <span className="text-xs text-gray-500 bg-[#1A1A2E] px-3 py-1 rounded-full">#选择决定命运</span>
+              <span className="text-xs text-gray-500 bg-[#1A1A2E] px-3 py-1 rounded-full">#微互动游戏</span>
             </div>
           </motion.div>
         </motion.div>
