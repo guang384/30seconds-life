@@ -1,11 +1,11 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useGameStore, type Choice } from '@/stores/gameStore';
 
-export default function GamePage() {
+function GameContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const {
@@ -274,5 +274,21 @@ export default function GamePage() {
         </div>
       </main>
     </div>
+  );
+}
+
+// 包装组件用于 Suspense 边界
+export default function GamePage() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen bg-[#1A1A2E] flex items-center justify-center">
+        <div className="text-white text-center">
+          <div className="text-4xl mb-4 animate-spin">⏳</div>
+          <div>加载中...</div>
+        </div>
+      </div>
+    }>
+      <GameContent />
+    </Suspense>
   );
 }
