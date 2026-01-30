@@ -335,7 +335,7 @@ export default function ResultPage() {
                     : 'bg-gradient-to-r from-[#4ECDC4] to-[#45B7AA] text-[#1A1A2E]'
                 }`}
               >
-                {copied ? '✓ 复制成功！快去分享给朋友吧~' : '🚀 一键分享到朋友圈'}
+                {copied ? '✓ 复制成功！快去分享给朋友吧~' : '🚀 复制去分享'}
               </button>
             </div>
             
