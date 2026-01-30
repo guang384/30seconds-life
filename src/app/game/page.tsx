@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useGameStore } from '@/stores/gameStore';
+import { useGameStore, type Choice } from '@/stores/gameStore';
 
 export default function GamePage() {
   const router = useRouter();
@@ -101,7 +101,7 @@ export default function GamePage() {
   const handleChoiceClick = (choiceId: string) => {
     if (isTyping || !currentStepData) return;
     
-    const choice = currentStepData.choices.find(c => c.id === choiceId);
+    const choice = currentStepData.choices.find((c: Choice) => c.id === choiceId);
     if (!choice) return;
     
     const nextStepId = choice.nextStepId;
@@ -215,7 +215,7 @@ export default function GamePage() {
         {currentStepData.choices.length > 0 ? (
           <div className="space-y-3 mt-8">
             <AnimatePresence mode="wait">
-              {!isTyping && currentStepData.choices.map((choice, index) => (
+              {!isTyping && currentStepData.choices.map((choice: Choice, index: number) => (
                 <motion.button
                   key={choice.id}
                   initial={{ opacity: 0, x: -20 }}

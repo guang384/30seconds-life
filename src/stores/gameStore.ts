@@ -1,5 +1,8 @@
 import { create } from 'zustand';
-import { scenes, getStartStep, getSceneStep, calculateEnding, getEndingById, Scene, SceneStep, Ending } from '@/data/scenes';
+import { scenes, getStartStep, getSceneStep, calculateEnding, getEndingById, Scene, SceneStep, Ending, Choice } from '@/data/scenes';
+
+// 导出 Choice 类型供其他模块使用
+export type { Choice };
 
 interface GameState {
   // 游戏状态
@@ -17,6 +20,7 @@ interface GameState {
   // 方法
   startGame: (sceneId?: string) => void;
   submitChoice: (choiceId: string) => void;
+  timeoutChoice: () => void;
   tick: () => void;
   resetGame: () => void;
   getCurrentStep: () => SceneStep | null;
