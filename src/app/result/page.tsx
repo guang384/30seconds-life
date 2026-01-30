@@ -215,41 +215,32 @@ export default function ResultPage() {
       let prompt = `请为「${scene.name}」生成一个${endingType.tone}的短故事（约100字）。\n`;
       prompt += `风格要求：${scene.style}。故事${endingType.focus}。\n\n`;
       
-      // 按故事线组织
-      prompt += `【故事线】\n`;
+      // 按故事线组织 - 简化格式：场景描述 + 内心独白
+      const storyTimeline: string[] = [];
       
-      // 遍历所有选择，包括最后一个选择后的场景
       for (let i = 0; i < choices.length; i++) {
         const choiceRecord = choices[i];
         const step = getSceneStep(gameResult.sceneId, choiceRecord.stepId);
         if (step) {
           const selectedChoice = step.choices.find(c => c.id === choiceRecord.choice);
           if (selectedChoice) {
-            // 当前场景
-            prompt += `${step.content}\n`;
-            // 选项 + 内心描述
-            prompt += `选项${selectedChoice.id}：${selectedChoice.text}\n`;
-            prompt += `内心：${selectedChoice.resultText.replace(/你/g, '我')}\n\n`;
-            
-            // 如果不是最后一个选择，显示下一个场景
-            if (i < choices.length - 1 && selectedChoice.nextStepId && !selectedChoice.nextStepId.startsWith('ending_')) {
-              const nextStep = getSceneStep(gameResult.sceneId, selectedChoice.nextStepId);
-              if (nextStep) {
-                prompt += `↓\n`;
-                prompt += `下一场景：${nextStep.content}\n\n`;
-              }
-            }
+            storyTimeline.push(`${step.content} → ${selectedChoice.resultText.replace(/你/g, '我')}`);
           }
         }
       }
       
-      prompt += `【核心金句】${gameResult.ending.goldSentence}\n`;
+      // 用简洁的格式展示
+      prompt += `【我的经历】\n`;
+      prompt += storyTimeline.join('\n');
+      prompt += `\n\n结局：${gameResult.ending.description}\n`;
+      prompt += `主题：${gameResult.ending.goldSentence}\n`;
+      
       prompt += `\n【写作要求】\n`;
-      prompt += `1. 用第一人称"我"讲述\n`;
-      prompt += `2. 把上面的片段串联成一个自然的完整故事\n`;
-      prompt += `3. 故事主旨暗合金句，不需要在结尾重复金句\n`;
-      prompt += `4. 语言轻松幽默，有起承转合\n`;
-      prompt += `5. 控制在100字左右，不要太长\n`;
+      prompt += `1. 用第一人称"我"讲述一个完整的故事（不是简单拼接上面的句子）\n`;
+      prompt += `2. 把这些经历自然地融合成一个流畅的叙事，像在讲一件真实发生的事\n`;
+      prompt += `3. 有起承转合，有情感变化，自然引向结局\n`;
+      prompt += `4. 语言轻松幽默，像在和朋友聊天\n`;
+      prompt += `5. 控制在100字左右\n`;
       
       console.log('=== LLM Story Generation ===');
       console.log('Scene:', scene.name, '| Ending:', gameResult.ending.name);
