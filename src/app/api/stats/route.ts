@@ -2,9 +2,10 @@ import { NextRequest, NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
 
-// 文件路径
-const CSV_PATH = path.join(process.cwd(), 'stats.csv');
-const JSON_PATH = path.join(process.cwd(), 'stats.json');
+// 获取当前文件所在目录
+const STATS_DIR = path.join(process.cwd(), 'src/app/api/stats');
+const CSV_PATH = path.join(STATS_DIR, 'stats.csv');
+const JSON_PATH = path.join(STATS_DIR, 'stats.json');
 
 // 内存缓存（游戏启动时加载）
 let memoryStats: GameStats | null = null;
@@ -17,10 +18,15 @@ interface GameStats {
   endingStats: Record<string, number>;
 }
 
-// 全局初始化（只执行一次）
+// 全局初始化
 let initialized = false;
 function ensureInit() {
   if (initialized) return;
+  
+  // 确保目录存在
+  if (!fs.existsSync(STATS_DIR)) {
+    fs.mkdirSync(STATS_DIR, { recursive: true });
+  }
   
   // 初始化 CSV
   if (!fs.existsSync(CSV_PATH)) {
