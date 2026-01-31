@@ -133,7 +133,7 @@ function ResultContent() {
   const copyStory = async () => {
     const story = generatedStory || generateStoryReview();
     const sceneName = scenes[gameResult?.sceneId || 'elevator']?.name || '电梯惊魂';
-    const text = `🎮 30秒人生 | ${sceneName}\n\n${story}\n\n"${gameResult?.ending.goldSentence}"\n\n👉 你的30秒人生是什么体验？\n🔗 ${shareUrl}`;
+    const text = `${story}\n\n"${gameResult?.ending.goldSentence}"\n\n👉 你的30秒人生是什么体验？\n🔗 ${shareUrl}`;
     await navigator.clipboard.writeText(text);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
@@ -354,7 +354,8 @@ function ResultContent() {
             <div className="flex justify-center gap-4">
               <button
                 onClick={() => {
-                  const text = `🎮 30秒人生\n\n${scenes[gameResult?.sceneId || 'elevator']?.name}\n"${gameResult?.ending.goldSentence}"\n\n你的30秒人生是什么体验？👇\n🔗 ${shareUrl}`;
+                  const story = generatedStory || generateStoryReview();
+                  const text = `${story}\n\n"${gameResult?.ending.goldSentence}"\n\n你的30秒人生是什么体验？👇\n🔗 ${shareUrl}`;
                   window.open(`https://service.weibo.com/share/share.php?url=${encodeURIComponent(shareUrl)}&title=${encodeURIComponent(text)}`, '_blank');
                 }}
                 className="w-12 h-12 bg-red-500/20 rounded-full flex items-center justify-center hover:bg-red-500/30 transition-all hover:scale-110"
@@ -363,7 +364,8 @@ function ResultContent() {
               </button>
               <button
                 onClick={() => {
-                  const text = `🎮 30秒人生\n\n${scenes[gameResult?.sceneId || 'elevator']?.name}\n"${gameResult?.ending.goldSentence}"\n\n你的30秒人生是什么体验？👇\n🔗 ${shareUrl}`;
+                  const story = generatedStory || generateStoryReview();
+                  const text = `${story}\n\n"${gameResult?.ending.goldSentence}"\n\n你的30秒人生是什么体验？👇\n🔗 ${shareUrl}`;
                   window.open(`https://connect.qq.com/widget/shareqq/index.html?url=${encodeURIComponent(shareUrl)}&title=${encodeURIComponent(text)}`, '_blank');
                 }}
                 className="w-12 h-12 bg-blue-500/20 rounded-full flex items-center justify-center hover:bg-blue-500/30 transition-all hover:scale-110"
@@ -372,7 +374,8 @@ function ResultContent() {
               </button>
               <button
                 onClick={() => {
-                  const text = `🎮 30秒人生\n\n${scenes[gameResult?.sceneId || 'elevator']?.name}\n"${gameResult?.ending.goldSentence}"\n\n你的30秒人生是什么体验？👇\n🔗 ${shareUrl}`;
+                  const story = generatedStory || generateStoryReview();
+                  const text = `${story}\n\n"${gameResult?.ending.goldSentence}"\n\n你的30秒人生是什么体验？👇\n🔗 ${shareUrl}`;
                   window.open(`https://wx.qq.com/cgi-bin/mmwebwx-bin/webwxcheckurl?requrl=${encodeURIComponent(shareUrl)}`, '_blank');
                 }}
                 className="w-12 h-12 bg-green-500/20 rounded-full flex items-center justify-center hover:bg-green-500/30 transition-all hover:scale-110"
