@@ -3,7 +3,7 @@ import { Scene, Ending } from './types';
 export const scene: Scene = {
   id: 'familycompare',
   name: '家庭比较',
-  description: '过年回家，三大姑六大姨问："你工资多少？买房了吗？",
+  description: `过年回家，三大姑六大姨问："你工资多少？买房了吗？`,
   icon: '👨‍👩‍👧‍👦',
   color: '#FF6B6B',
   playCount: 0,

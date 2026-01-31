@@ -17,7 +17,7 @@ export const scene: Scene = {
       id: 'start',
       content: '你今天打了个喷嚏。立刻想到：不会是感冒吧？不会是流感吧？不会是肺炎吧？你开始疯狂搜索症状，越搜越害怕。',
       choices: [
-        { id: 'A', text: '', resultText:就医 '你立刻去医院...', nextStepId: 'step2_doctor' },
+        { id: 'A', text: '就医', resultText: '你立刻去医院...', nextStepId: 'step2_doctor' },
         { id: 'B', text: '观察', resultText: '你决定观察一天...', nextStepId: 'step2_wait' },
         { id: 'C', text: '搜索', resultText: '你继续搜索...', nextStepId: 'step2_search' },
         { id: 'D', text: '理性', resultText: '你试着理性分析...', nextStepId: 'step2_rational' },

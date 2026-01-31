@@ -42,7 +42,7 @@ export const scene: Scene = {
     },
     'step2_confirm': {
       id: 'step2_confirm',
-      content: '你试探性地问："请问你是...'小可爱'吗？"她笑了："你怎么知道我的网名？"',
+      content: '你试探性地问："请问你是`小可爱`吗？"她笑了："你怎么知道我的网名？"',
       choices: [
         { id: 'A', text: '坦白', resultText: '你坦白身份...', nextStepId: 'ending_awkward' },
         { id: 'B', text: '编理由', resultText: '你说是朋友告诉的...', nextStepId: 'ending_normal' },

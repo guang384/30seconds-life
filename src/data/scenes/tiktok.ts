@@ -83,7 +83,7 @@ export const endings: Ending[] = [
     type: 'normal',
     name: '小事故',
     description: "虽然尴尬，但生活继续。",
-    goldExpression: '互联网是有记忆的。',
+    goldSentence: '互联网是有记忆的。',
     probability: 0.30,
   },
   {

@@ -8,7 +8,7 @@ export const scene: Scene = {
   color: '#8B5CF6',
   playCount: 0,
   rating: 0,
-  endingTime: 30,
+  endingCount: 5,
   estimatedTime: 30,
   tags: ['反刍', '过去', '纠结'],
   startStepId: 'start',

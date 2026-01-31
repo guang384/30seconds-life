@@ -35,8 +35,8 @@ export const scene: Scene = {
       id: 'step2_sun',
       content: '你每天晒太阳30分钟，感觉好多了。',
       choices: [
-        { id: 'A', text: '有效', resultText: '有效...', nextStepId: 'ending_good': 'B', },
-        { id text: '一般', resultText: '一般...', nextStepId: 'ending_normal' },
+        { id: 'A', text: '有效', resultText: '有效...', nextStepId: 'ending_good' },
+        { id: 'B', text: '一般', resultText: '一般...', nextStepId: 'ending_normal' },
       ],
     },
     'step2_doctor': {

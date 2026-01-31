@@ -33,7 +33,7 @@ export const scene: Scene = {
     },
     'step2_lie': {
       id: 'step2_lie',
-      content: '"我了解到贵司的价值观是...'你刚开始编，HR打断你："你说的好像是隔壁公司的吧？"',
+      content: '`我了解到贵司的价值观是...`你刚开始编，HR打断你："你说的好像是隔壁公司的吧？"',
       choices: [
         { id: 'A', text: '圆谎', resultText: '你试图圆...', nextStepId: 'ending_bad' },
         { id: 'B', text: '道歉', resultText: '你道歉了...', nextStepId: 'ending_awkward' },
