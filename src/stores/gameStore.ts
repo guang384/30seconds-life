@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { scenes, getStartStep, getSceneStep, calculateEnding, getEndingById, Scene, SceneStep, Ending, Choice } from '@/data/scenes';
+import { incrementTotalPlay, incrementScenePlay, incrementEndingPlay } from '@/services/stats';
 
 // 导出 Choice 类型供其他模块使用
 export type { Choice };
@@ -45,6 +46,11 @@ export const useGameStore = create<GameState>((set, get) => ({
   startGame: (sceneId) => {
     const id = sceneId || getRandomSceneId();
     const startStep = getStartStep(id);
+    
+    // 记录统计
+    incrementTotalPlay();
+    incrementScenePlay(id);
+    
     set({
       gameId: `game_${Date.now()}`,
       currentSceneId: id,
@@ -170,6 +176,9 @@ export const useGameStore = create<GameState>((set, get) => ({
 
     const ending = getEndingById(endingId, currentSceneId);
     if (ending) {
+      // 记录结局统计
+      incrementEndingPlay(currentSceneId, endingId);
+      
       set({ isGameOver: true, currentEnding: ending });
     }
   },

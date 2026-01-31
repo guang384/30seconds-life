@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { useGameStore } from '@/stores/gameStore';
 import { scenes, endings } from '@/data/scenes';
+import { getStats } from '@/services/stats';
 
 export default function HomePage() {
   const router = useRouter();
@@ -13,10 +14,10 @@ export default function HomePage() {
   const [sceneCount, setSceneCount] = useState(0);
   const [endingCount, setEndingCount] = useState(0);
   
-  // 计算统计数据
+  // 获取统计数据
   useEffect(() => {
-    const total = Object.values(scenes).reduce((sum, scene) => sum + scene.playCount, 0);
-    setTotalPlayCount(total);
+    const stats = getStats();
+    setTotalPlayCount(stats.totalPlayCount);
     setSceneCount(Object.keys(scenes).length);
     const totalEndings = Object.values(endings).reduce((sum, arr) => sum + arr.length, 0);
     setEndingCount(totalEndings);
