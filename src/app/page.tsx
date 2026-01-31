@@ -4,17 +4,22 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { useGameStore } from '@/stores/gameStore';
-import { scenes } from '@/data/scenes';
+import { scenes, endings } from '@/data/scenes';
 
 export default function HomePage() {
   const router = useRouter();
   const { startGame } = useGameStore();
   const [totalPlayCount, setTotalPlayCount] = useState(0);
+  const [sceneCount, setSceneCount] = useState(0);
+  const [endingCount, setEndingCount] = useState(0);
   
-  // 计算总游玩次数
+  // 计算统计数据
   useEffect(() => {
     const total = Object.values(scenes).reduce((sum, scene) => sum + scene.playCount, 0);
     setTotalPlayCount(total);
+    setSceneCount(Object.keys(scenes).length);
+    const totalEndings = Object.values(endings).reduce((sum, arr) => sum + arr.length, 0);
+    setEndingCount(totalEndings);
   }, []);
   
   const handleStart = () => {
@@ -102,11 +107,11 @@ export default function HomePage() {
             <div>人已体验</div>
           </div>
           <div>
-            <div className="text-2xl font-bold text-[#4ECDC4]">3</div>
+            <div className="text-2xl font-bold text-[#4ECDC4]">{sceneCount}</div>
             <div>个场景</div>
           </div>
           <div>
-            <div className="text-2xl font-bold text-[#4ECDC4]">12</div>
+            <div className="text-2xl font-bold text-[#4ECDC4]">{endingCount}</div>
             <div>种结局</div>
           </div>
         </motion.div>
