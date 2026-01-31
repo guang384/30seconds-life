@@ -121,56 +121,31 @@ export DASHSCOPE_API_KEY=your-api-key
 
 ## 📱 部署
 
-### Vercel（海外推荐）
+### 服务器部署
 
 ```bash
-# 安装 Vercel CLI
-npm i -g vercel
+# 1. 安装 Node.js (使用 nvm)
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.0/install.sh | bash
+nvm install 20
+nvm use 20
 
-# 登录
-vercel login
+# 2. 安装依赖
+pnpm install
 
-# 部署
-vercel --prod
-```
+# 3. 构建
+pnpm build
 
-或直接推送到 GitHub，Vercel 会自动识别并部署。
+# 4. 启动
+pnpm start
 
-### 阿里云函数计算（国内推荐）
-
-```bash
-# 安装 Serverless Devs
-npm i -g @serverless-devs/s
-
-# 配置阿里云密钥
-s config add
-
-# 部署
-s deploy
+# 5. 使用 PM2 管理进程（可选）
+pm2 start npm --name "30s-life" -- run start
 ```
 
 **注意事项：**
-- 国内访问需要备案域名
+- 确保服务器开放 3000 端口
+- 配置 Nginx 反向代理（可选，用于域名访问）
 - 配置 `DASHSCOPE_API_KEY` 环境变量用于 AI 故事生成
-
-### 腾讯云 Serverless
-
-```bash
-# 安装 Serverless CLI
-npm i -g serverless
-
-# 配置密钥
-serverless config credentials --provider tencent --secretId YOUR_ID --secretKey YOUR_KEY
-
-# 部署
-serverless deploy
-```
-
-## 🔧 环境变量
-
-| 变量 | 说明 | 必需 |
-|------|------|------|
-| `DASHSCOPE_API_KEY` | 通义千问 API Key | 可选（无 API Key 时使用 fallback 故事） |
 
 ## 📄 许可证
 
