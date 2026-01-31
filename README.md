@@ -73,8 +73,23 @@ timestamp,sceneId,endingId
 - ✅ 500+ 多结局系统
 - ✅ AI 生成故事（通义千问）
 - ✅ 金句系统
-- ✅ 分享功能
+- ✅ 分享功能（微博、QQ、微信）
 - ✅ 响应式设计
+
+## 📤 分享配置
+
+支持分享到微博、QQ、微信。如需添加其他平台，修改 `src/app/result/page.tsx` 中的分享链接：
+
+```typescript
+// 微博分享
+window.open(`https://service.weibo.com/share/share.php?url=${url}&title=${text}`, '_blank');
+
+// QQ分享  
+window.open(`https://connect.qq.com/widget/shareqq/index.html?url=${url}&title=${text}`, '_blank');
+
+// 微信分享（跳转微信开放平台）
+window.open(`https://wx.qq.com/cgi-bin/mmwebwx-bin/webwxcheckurl?requrl=${url}`, '_blank');
+```
 
 ## 🎭 场景分类
 
