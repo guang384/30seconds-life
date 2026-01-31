@@ -109,10 +109,6 @@ export default function HomePage() {
             <div className="text-2xl font-bold text-[#4ECDC4]">12</div>
             <div>种结局</div>
           </div>
-          <div>
-            <div className="text-2xl font-bold text-[#4ECDC4]">30秒</div>
-            <div>极速体验</div>
-          </div>
         </motion.div>
       </motion.div>
       
