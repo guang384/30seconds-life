@@ -1,13 +1,5 @@
 /**
  * 统计服务 - CSV 日志 + JSON 统计
- * 
- * 架构：
- * - CSV (stats.csv)     : 访问日志，每行一条记录
- * - JSON (stats.json)   : 聚合统计，数量直接读取
- * - 内存 (memoryStats)  : 游戏启动时加载到内存，最快
- * 
- * 读取：从内存 → JSON（快）
- * 写入：追加 CSV + 更新内存（异步聚合到 JSON）
  */
 
 export interface GameStats {
@@ -18,7 +10,7 @@ export interface GameStats {
 
 const API_URL = '/api/stats';
 
-// 初始化统计（游戏启动时调用）
+// 初始化统计
 export async function initStats(): Promise<GameStats> {
   try {
     const res = await fetch(API_URL, { method: 'PUT' });
