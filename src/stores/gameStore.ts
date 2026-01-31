@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { scenes, getStartStep, getSceneStep, calculateEnding, getEndingById, Scene, SceneStep, Ending, Choice } from '@/data/scenes';
-import { recordGameStart, recordGameEnd, initStats } from '@/services/stats';
+import { recordGame, initStats } from '@/services/stats';
 
 // 导出 Choice 类型供其他模块使用
 export type { Choice };
@@ -49,9 +49,6 @@ export const useGameStore = create<GameState>((set, get) => ({
     
     // 初始化统计（游戏启动时加载到内存）
     initStats();
-    
-    // 异步记录游戏开始（每次游戏都+1）
-    recordGameStart(id);
     
     set({
       gameId: `game_${Date.now()}`,
@@ -178,8 +175,8 @@ export const useGameStore = create<GameState>((set, get) => ({
 
     const ending = getEndingById(endingId, currentSceneId);
     if (ending) {
-      // 异步记录游戏结束（获得结局+1）
-      recordGameEnd(currentSceneId, endingId);
+      // 异步记录完成的游戏
+      recordGame(currentSceneId, endingId);
       
       set({ isGameOver: true, currentEnding: ending });
     }
