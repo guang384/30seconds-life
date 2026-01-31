@@ -77,7 +77,7 @@ export const useGameStore = create<GameState>((set, get) => ({
     const nextStepId = choice.nextStepId;
     const ending = nextStepId.startsWith('ending_') ? getEndingById(nextStepId, currentSceneId) : null;
 
-    // 更新步骤（不再自动生成故事，改为在结果页按需生成）
+    // 更新步骤并记录统计
     set({
       choices: [...choices, { stepId: currentStepId, choice: choiceId, isTimeout: false }],
       currentStepId: nextStepId,
@@ -85,6 +85,11 @@ export const useGameStore = create<GameState>((set, get) => ({
       isTimeout: false,
       ...(ending ? { currentEnding: ending, isGameOver: true } : {}),
     });
+
+    // 如果是结局，记录统计
+    if (ending) {
+      recordGame(currentSceneId, nextStepId);
+    }
   },
 
   // 超时随机选择
@@ -107,6 +112,11 @@ export const useGameStore = create<GameState>((set, get) => ({
       timeoutChoiceText: randomChoice.text, // 保存超时选择的选项文字
       ...(ending ? { currentEnding: ending, isGameOver: true } : {}),
     });
+
+    // 如果是结局，记录统计
+    if (ending) {
+      recordGame(currentSceneId, nextStepId);
+    }
   },
 
   // 倒计时
