@@ -37,6 +37,17 @@ import { scene as wechatGroupScene, endings as wechatGroupEndings } from './wech
 import { scene as gymCrushScene, endings as gymCrushEndings } from './gymcrush';
 import { scene as blindDateBossScene, endings as blindDateBossEndings } from './blinddateboss';
 import { scene as examCheatScene, endings as examCheatEndings } from './examcheat';
+import { scene as weddingScene, endings as weddingEndings } from './wedding';
+import { scene as friendMoneyScene, endings as friendMoneyEndings } from './friendmoney';
+import { scene as bathroomScene, endings as bathroomEndings } from './bathroom';
+import { scene as douyinLiveScene, endings as douyinLiveEndings } from './douyinlive';
+import { scene as subwayScene, endings as subwayEndings } from './subway';
+import { scene as apartmentScene, endings as apartmentEndings } from './apartment';
+import { scene as deliveryScene, endings as deliveryEndings } from './delivery';
+import { scene as giftScene, endings as giftEndings } from './gift';
+import { scene as newyearScene, endings as newyearEndings } from './newyear';
+import { scene as taxiScene, endings as taxiEndings } from './taxi';
+import { scene as douyinFollowScene, endings as douyinFollowEndings } from './douyinfollow';
 
 // 场景列表
 export const scenes: Record<string, Scene> = {
@@ -73,6 +84,17 @@ export const scenes: Record<string, Scene> = {
   gymcrush: gymCrushScene,
   blinddateboss: blindDateBossScene,
   examcheat: examCheatScene,
+  wedding: weddingScene,
+  friendmoney: friendMoneyScene,
+  bathroom: bathroomScene,
+  douyinlive: douyinLiveScene,
+  subway: subwayScene,
+  apartment: apartmentScene,
+  delivery: deliveryScene,
+  gift: giftScene,
+  newyear: newyearScene,
+  taxi: taxiScene,
+  douyinfollow: douyinFollowScene,
 };
 
 // 结局列表
@@ -110,6 +132,17 @@ export const endings: Record<string, Ending[]> = {
   gymcrush: gymCrushEndings,
   blinddateboss: blindDateBossEndings,
   examcheat: examCheatEndings,
+  wedding: weddingEndings,
+  friendmoney: friendMoneyEndings,
+  bathroom: bathroomEndings,
+  douyinlive: douyinLiveEndings,
+  subway: subwayEndings,
+  apartment: apartmentEndings,
+  delivery: deliveryEndings,
+  gift: giftEndings,
+  newyear: newyearEndings,
+  taxi: taxiEndings,
+  douyinfollow: douyinFollowEndings,
 };
 
 // 辅助函数
