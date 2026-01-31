@@ -573,7 +573,7 @@ function ResultContent() {
                   {stats.endingPlayCount === 0 ? '🎖️' : stats.endingPlayCount.toLocaleString()}
                 </div>
                 <div className="text-xs">
-                  {stats.endingPlayCount === 0 ? '抢先体验' : '人和你一样'}
+                  {stats.endingPlayCount === 0 ? '抢先体验' : '人与你同行'}
                 </div>
               </div>
               <div className="text-center">
