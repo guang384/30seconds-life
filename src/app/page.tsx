@@ -36,15 +36,16 @@ export default function HomePage() {
     );
   }, []);
 
-  // 底部随机金句
-  const [slogan] = useState(() => {
+  // 底部随机金句（避免SSR hydration问题）
+  const [slogan, setSlogan] = useState('');
+  useEffect(() => {
     const slogans = [
       '每一次选择，都是一次自我发现 🔍',
       '30秒很短，够你做出一个改变人生的决定 💫',
       '点一下，看看你的命运会走向何方 🎯',
     ];
-    return slogans[Math.floor(Math.random() * slogans.length)];
-  });
+    setSlogan(slogans[Math.floor(Math.random() * slogans.length)]);
+  }, []);
 
   return (
     <div className="min-h-screen bg-[#1A1A2E] flex flex-col items-center justify-center p-4">
