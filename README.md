@@ -6,7 +6,7 @@
 
 | 首页 | 游戏 | 结果 |
 |------|------|------|
-| ![首页](/screenshot-home.png) | ![游戏](/screenshot-game.png) | — |
+| ![首页](/screenshot-home.png) | ![游戏](/screenshot-game.png) | ![结果](/screenshot-result.png) |
 
 ## 🚀 快速开始
 
