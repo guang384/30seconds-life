@@ -32,13 +32,31 @@ src/
 ├── app/                   # Next.js App Router
 │   ├── page.tsx          # 首页
 │   ├── game/             # 游戏页面
-│   └── result/           # 结局页面
+│   ├── result/           # 结局页面
+│   └── api/              # API 路由
+│       └── stats/        # 统计 API
 ├── components/           # 组件
 ├── styles/               # 全局样式
 ├── stores/               # 状态管理 (Zustand)
 ├── data/                 # 场景数据
 │   └── scenes/           # 100+ 场景定义
-└── utils/                # 工具函数
+└── services/             # 服务层
+    └── stats.ts          # 统计服务
+```
+
+## 📊 统计系统
+
+- **CSV 日志**：记录每次完成的游戏（timestamp, sceneId, endingId）
+- **JSON 聚合**：实时统计总次数、场景次数、结局次数
+- **实时显示**：首页显示总游戏人数，结果页显示「人与你同感」和触发率
+
+```
+// CSV 格式
+timestamp,sceneId,endingId
+1735720000000,elevator,ending_perfect
+
+// 统计结果
+{"totalPlayCount":1,"sceneStats":{"elevator":1},"endingStats":{"ending_perfect":1}}
 ```
 
 ## 🎮 核心功能
