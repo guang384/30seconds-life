@@ -7,12 +7,20 @@ export type { Scene, Ending, Choice, SceneStep };
 import { scene as elevatorScene, endings as elevatorEndings } from './elevator';
 import { scene as blindDateScene, endings as blindDateEndings } from './blind_date';
 import { scene as firstVersionScene, endings as firstVersionEndings } from './first_version';
+import { scene as suspiciousLoveScene, endings as suspiciousLoveEndings } from './suspiciouslove';
+import { scene as wrongMessageScene, endings as wrongMessageEndings } from './wrongmessage';
+import { scene as toastBossScene, endings as toastBossEndings } from './toastboss';
+import { scene as stolenFoodScene, endings as stolenFoodEndings } from './stolenfood';
 
 // 场景列表
 export const scenes: Record<string, Scene> = {
   elevator: elevatorScene,
   blind_date: blindDateScene,
   first_version: firstVersionScene,
+  suspiciouslove: suspiciousLoveScene,
+  wrongmessage: wrongMessageScene,
+  toastboss: toastBossScene,
+  stolenfood: stolenFoodScene,
 };
 
 // 结局列表
@@ -20,6 +28,10 @@ export const endings: Record<string, Ending[]> = {
   elevator: elevatorEndings,
   blind_date: blindDateEndings,
   first_version: firstVersionEndings,
+  suspiciouslove: suspiciousLoveEndings,
+  wrongmessage: wrongMessageEndings,
+  toastboss: toastBossEndings,
+  stolenfood: stolenFoodEndings,
 };
 
 // 辅助函数
