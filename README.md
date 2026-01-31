@@ -99,12 +99,8 @@ export default myScenario;
 分享链接域名可通过环境变量配置：
 
 ```bash
-# .env
-NEXT_PUBLIC_BASE_URL=http://localhost:3000  # 开发环境
-NEXT_PUBLIC_BASE_URL=https://30second.life   # 生产环境
+NEXT_PUBLIC_BASE_URL=http://localhost:3000
 ```
-
-默认使用 `https://30second.life`。
 
 ## 🤖 AI 故事生成
 
