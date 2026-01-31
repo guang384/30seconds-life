@@ -570,9 +570,10 @@ function ResultContent() {
             <div className="flex justify-center gap-8 text-gray-400">
               <div className="text-center">
                 <div className="text-2xl font-bold text-[#4ECDC4]">
-                  {stats.endingPlayCount === 0 
-                    ? '🎖️ 抢先体验！' 
-                    : stats.endingPlayCount.toLocaleString() + ' 人和你一样'}
+                  {stats.endingPlayCount === 0 ? '🎖️' : stats.endingPlayCount.toLocaleString()}
+                </div>
+                <div className="text-xs">
+                  {stats.endingPlayCount === 0 ? '抢先体验' : '人和你一样'}
                 </div>
               </div>
               <div className="text-center">
