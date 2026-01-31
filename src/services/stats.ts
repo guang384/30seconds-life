@@ -22,52 +22,40 @@ const API_URL = '/api/stats';
 export async function initStats(): Promise<GameStats> {
   try {
     const res = await fetch(API_URL, { method: 'PUT' });
-    if (res.ok) {
-      return await res.json();
-    }
+    if (res.ok) return await res.json();
   } catch {
     console.error('Failed to init stats');
   }
   return { totalPlayCount: 0, sceneStats: {}, endingStats: {} };
 }
 
-export const statsService = {
-  // 获取统计
-  async getStats(): Promise<GameStats> {
-    try {
-      const res = await fetch(API_URL, { cache: 'no-store' });
-      if (res.ok) return await res.json();
-    } catch {
-      console.error('Failed to fetch stats');
-    }
-    return { totalPlayCount: 0, sceneStats: {}, endingStats: {} };
-  },
-  
-  // 记录游戏
-  async recordGame(sceneId: string, endingId?: string): Promise<void> {
-    await fetch(API_URL, {
-      method: 'POST',
-      body: JSON.stringify({ sceneId, endingId }),
-    });
-  },
-  
-  // 获取场景次数
-  async getScenePlayCount(sceneId: string): Promise<number> {
-    const stats = await this.getStats();
-    return stats.sceneStats[sceneId] || 0;
-  },
-  
-  // 获取结局次数
-  async getEndingPlayCount(endingId: string): Promise<number> {
-    const stats = await this.getStats();
-    return stats.endingStats[endingId] || 0;
-  },
-};
+// 获取统计
+export async function getStats(): Promise<GameStats> {
+  try {
+    const res = await fetch(API_URL, { cache: 'no-store' });
+    if (res.ok) return await res.json();
+  } catch {
+    console.error('Failed to fetch stats');
+  }
+  return { totalPlayCount: 0, sceneStats: {}, endingStats: {} };
+}
 
-// 便捷函数
-export const initStats = () => statsService.initStats();
-export const getStats = () => statsService.getStats();
-export const recordGame = (sceneId: string, endingId?: string) => 
-  statsService.recordGame(sceneId, endingId);
-export const getScenePlayCount = (sceneId: string) => statsService.getScenePlayCount(sceneId);
-export const getEndingPlayCount = (endingId: string) => statsService.getEndingPlayCount(endingId);
+// 记录游戏
+export async function recordGame(sceneId: string, endingId?: string): Promise<void> {
+  await fetch(API_URL, {
+    method: 'POST',
+    body: JSON.stringify({ sceneId, endingId }),
+  });
+}
+
+// 获取场景次数
+export async function getScenePlayCount(sceneId: string): Promise<number> {
+  const stats = await getStats();
+  return stats.sceneStats[sceneId] || 0;
+}
+
+// 获取结局次数
+export async function getEndingPlayCount(endingId: string): Promise<number> {
+  const stats = await getStats();
+  return stats.endingStats[endingId] || 0;
+}
