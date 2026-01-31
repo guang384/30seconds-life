@@ -50,9 +50,6 @@ export const useGameStore = create<GameState>((set, get) => ({
     // 初始化统计（游戏启动时加载到内存）
     initStats();
     
-    // 异步记录游戏开始
-    recordGame(id);
-    
     set({
       gameId: `game_${Date.now()}`,
       currentSceneId: id,
