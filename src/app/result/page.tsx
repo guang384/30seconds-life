@@ -609,8 +609,8 @@ function ResultContent() {
               onClick={() => {
                 if (typeof window !== 'undefined') {
                   localStorage.removeItem('30s_generated_story');
+                  window.location.href = '/';
                 }
-                router.push('/');
               }}
               className="w-full py-4 border-2 border-[#4ECDC4] text-[#4ECDC4] 
                          font-bold rounded-xl hover:bg-[#4ECDC4] hover:text-[#1A1A2E]"
