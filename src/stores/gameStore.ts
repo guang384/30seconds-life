@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { scenes, getStartStep, getSceneStep, calculateEnding, getEndingById, Scene, SceneStep, Ending, Choice } from '@/data/scenes';
-import { incrementTotalPlay, incrementScenePlay, incrementEndingPlay } from '@/services/stats';
+import { incrementTotalPlay, incrementScenePlay, incrementEndingPlay, initStats } from '@/services/stats';
 
 // 导出 Choice 类型供其他模块使用
 export type { Choice };
@@ -46,6 +46,9 @@ export const useGameStore = create<GameState>((set, get) => ({
   startGame: async (sceneId) => {
     const id = sceneId || getRandomSceneId();
     const startStep = getStartStep(id);
+    
+    // 初始化统计（游戏启动时加载到内存）
+    initStats();
     
     // 异步记录统计
     incrementTotalPlay();

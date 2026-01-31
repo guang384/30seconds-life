@@ -1,10 +1,13 @@
 /**
- * 统计服务 - 服务器 CSV 存储
+ * 统计服务 - CSV 日志 + JSON 统计
  * 
- * 数据存储在服务器的 stats.csv 文件中
- * 多人共享同一份数据
+ * 架构：
+ * - CSV (stats.csv)     : 访问日志，每行一条记录
+ * - JSON (stats.json)   : 聚合统计，数量直接读取
+ * - 内存 (memoryStats)  : 游戏启动时加载到内存，最快
  * 
- * 优化：读取有 5 分钟缓存，写入实时
+ * 读取：从内存 → JSON（快）
+ * 写入：追加 CSV + 更新内存（异步聚合到 JSON）
  */
 
 export interface GameStats {
@@ -14,41 +17,35 @@ export interface GameStats {
 }
 
 const API_URL = '/api/stats';
-const FETCH_INTERVAL = 5 * 60 * 1000; // 5分钟
 
-// 前端缓存
-let cachedStats: GameStats | null = null;
-let lastFetchTime = 0;
+// 初始化统计（游戏启动时调用）
+export async function initStats(): Promise<GameStats> {
+  try {
+    const res = await fetch(API_URL, { method: 'PUT' });
+    if (res.ok) {
+      return await res.json();
+    }
+  } catch {
+    console.error('Failed to init stats');
+  }
+  return { totalPlayCount: 0, sceneStats: {}, endingStats: {} };
+}
 
 export const statsService = {
-  // 获取统计（5分钟缓存）
+  // 获取统计（从内存/JSON）
   async getStats(): Promise<GameStats> {
-    const now = Date.now();
-    
-    // 5分钟内直接返回缓存
-    if (cachedStats && now - lastFetchTime < FETCH_INTERVAL) {
-      return cachedStats;
-    }
-    
     try {
       const res = await fetch(API_URL, { cache: 'no-store' });
       if (res.ok) {
-        cachedStats = await res.json();
-        lastFetchTime = now;
-        return cachedStats;
+        return await res.json();
       }
     } catch {
       console.error('Failed to fetch stats');
     }
-    
-    return cachedStats || {
-      totalPlayCount: 0,
-      sceneStats: {},
-      endingStats: {},
-    };
+    return { totalPlayCount: 0, sceneStats: {}, endingStats: {} };
   },
   
-  // 写入操作
+  // 记录游戏开始
   async incrementTotalPlay(): Promise<void> {
     await fetch(API_URL, {
       method: 'POST',
@@ -77,25 +74,13 @@ export const statsService = {
   
   async getEndingPlayCount(endingId: string): Promise<number> {
     const stats = await this.getStats();
-    let total = 0;
-    Object.keys(stats.endingStats).forEach(key => {
-      if (key.endsWith(`_${endingId}`)) {
-        total += stats.endingStats[key];
-      }
-    });
-    return total;
-  },
-  
-  // 强制刷新缓存（用户可能想看最新数据）
-  async refreshStats(): Promise<GameStats> {
-    cachedStats = null;
-    return this.getStats();
+    return stats.endingStats[endingId] || 0;
   },
 };
 
 // 便捷函数
+export const initStats = () => statsService.initStats();
 export const getStats = () => statsService.getStats();
-export const refreshStats = () => statsService.refreshStats();
 export const incrementTotalPlay = () => statsService.incrementTotalPlay();
 export const incrementScenePlay = (sceneId: string) => statsService.incrementScenePlay(sceneId);
 export const incrementEndingPlay = (sceneId: string, endingId: string) => 
