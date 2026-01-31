@@ -1,25 +1,26 @@
 'use client';
 
 import { useEffect, Suspense } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useRouter, useParams } from 'next/navigation';
 import { useGameStore } from '@/stores/gameStore';
+import { scenes } from '@/data/scenes';
 
 function ShareContent() {
   const router = useRouter();
-  const searchParams = useSearchParams();
+  const params = useParams();
   const { startGame } = useGameStore();
 
   useEffect(() => {
-    const sceneId = searchParams.get('scene');
-    if (sceneId) {
-      // 直接开始指定场景的游戏
+    const sceneId = params.sceneId as string;
+    if (sceneId && scenes[sceneId]) {
+      // 场景存在，开始游戏
       startGame(sceneId);
       router.push('/game');
     } else {
-      // 没有sceneId，跳转到首页
+      // 场景不存在，跳转到首页
       router.push('/');
     }
-  }, [searchParams, startGame, router]);
+  }, [params, startGame, router]);
 
   return (
     <div className="min-h-screen bg-[#1A1A2E] flex items-center justify-center">
