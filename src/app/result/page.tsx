@@ -315,23 +315,23 @@ function ResultContent() {
             {/* 故事回顾 */}
             <div className="bg-[#1A1A2E] rounded-xl p-4 mb-4 max-h-48 overflow-y-auto">
               {isGeneratingStory ? (
-                <div className="flex flex-col items-center justify-center py-8 gap-3">
+                <div className="flex flex-col items-center justify-center py-6 gap-2">
                   {/* 思考机器人动效 */}
                   <div className="relative">
-                    <span className="text-5xl animate-bounce">🤖</span>
+                    <span className="text-3xl animate-bounce inline-block">🤖</span>
                     {/* 思考气泡 */}
-                    <div className="absolute -top-8 -right-12 bg-[#4ECDC4] text-[#1A1A2E] text-xs px-2 py-1 rounded-lg font-bold whitespace-nowrap">
+                    <div className="absolute -top-6 -right-10 bg-[#4ECDC4] text-[#1A1A2E] text-xs px-2 py-0.5 rounded-lg font-bold whitespace-nowrap">
                       思考中...
-                      <div className="absolute bottom-[-4px] left-4 w-2 h-2 bg-[#4ECDC4] rotate-45" />
+                      <div className="absolute bottom-[-3px] left-3 w-1.5 h-1.5 bg-[#4ECDC4] rotate-45" />
                     </div>
                     {/* 三个点点的加载动画 */}
-                    <div className="absolute -bottom-4 left-1/2 transform -translate-x-1/2 flex gap-1">
-                      <div className="w-2 h-2 bg-[#4ECDC4] rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
-                      <div className="w-2 h-2 bg-[#4ECDC4] rounded-full animate-bounce" style={{ animationDelay: '150ms' }} />
-                      <div className="w-2 h-2 bg-[#4ECDC4] rounded-full animate-bounce" style={{ animationDelay: '300ms' }} />
+                    <div className="absolute -bottom-3 left-1/2 transform -translate-x-1/2 flex gap-1">
+                      <div className="w-1.5 h-1.5 bg-[#4ECDC4] rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
+                      <div className="w-1.5 h-1.5 bg-[#4ECDC4] rounded-full animate-bounce" style={{ animationDelay: '150ms' }} />
+                      <div className="w-1.5 h-1.5 bg-[#4ECDC4] rounded-full animate-bounce" style={{ animationDelay: '300ms' }} />
                     </div>
                   </div>
-                  <span className="text-[#4ECDC4] text-sm">AI正在生成你的故事...</span>
+                  <span className="text-[#4ECDC4] text-xs">AI正在生成你的故事...</span>
                 </div>
               ) : generatedStory ? (
                 <div className="text-white text-sm leading-relaxed whitespace-pre-line">
