@@ -329,8 +329,8 @@ function ResultContent() {
                   {generatedStory}
                 </div>
               ) : (
-                <div className="text-white text-sm leading-relaxed whitespace-pre-line">
-                  {generateStoryReview()}
+                <div className="text-center text-gray-500 text-sm py-4">
+                  点击下方按钮生成专属故事
                 </div>
               )}
             </div>
