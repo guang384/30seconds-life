@@ -98,13 +98,19 @@ function writeJSONStats(stats: GameStats) {
 export async function GET() {
   const now = Date.now();
   
+  // 如果内存有数据且未过期，直接返回
   if (memoryStats && now - lastLoadTime < MEMORY_DURATION) {
     return NextResponse.json(memoryStats);
   }
   
   try {
-    memoryStats = readJSONStats();
+    // 否则从 CSV 聚合（确保数据最新）
+    memoryStats = aggregateStats();
     lastLoadTime = now;
+    
+    // 同时写入 JSON（后台）
+    writeJSONStats(memoryStats);
+    
     return NextResponse.json(memoryStats);
   } catch (error) {
     return NextResponse.json({ error: 'Failed to read stats' }, { status: 500 });
