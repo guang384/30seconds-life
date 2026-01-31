@@ -370,7 +370,7 @@ function ResultContent() {
                 }}
                 className="w-12 h-12 bg-blue-500/20 rounded-full flex items-center justify-center hover:bg-blue-500/30 transition-all hover:scale-110"
               >
-                <span className="text-xl">💬</span>
+                <span className="text-xl">🐧</span>
               </button>
               <button
                 onClick={() => {
