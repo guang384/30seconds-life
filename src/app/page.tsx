@@ -35,7 +35,17 @@ export default function HomePage() {
       '30秒内完成人生重大抉择，体验千奇百怪的结局。'
     );
   }, []);
-  
+
+  // 底部随机金句
+  const [slogan] = useState(() => {
+    const slogans = [
+      '每一次选择，都是一次自我发现 🔍',
+      '30秒很短，够你做出一个改变人生的决定 💫',
+      '点一下，看看你的命运会走向何方 🎯',
+    ];
+    return slogans[Math.floor(Math.random() * slogans.length)];
+  });
+
   return (
     <div className="min-h-screen bg-[#1A1A2E] flex flex-col items-center justify-center p-4">
       {/* 背景装饰 */}
@@ -122,9 +132,9 @@ export default function HomePage() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.2 }}
-        className="fixed bottom-8 left-0 right-0 text-center text-gray-600 text-sm"
+        className="fixed bottom-8 left-0 right-0 text-center text-gray-500 text-sm"
       >
-        <p>分享给朋友，一起体验尴尬瞬间 🤭</p>
+        <p>{slogan}</p>
       </motion.div>
     </div>
   );
