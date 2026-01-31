@@ -45,24 +45,9 @@ src/
 ├── styles/               # 全局样式
 ├── stores/               # 状态管理 (Zustand)
 ├── data/                 # 场景数据
-│   └── scenes/           # 100+ 场景定义
+│   └── scenes/           # 场景定义
 └── services/             # 服务层
     └── stats.ts          # 统计服务
-```
-
-## 📊 统计系统
-
-- **CSV 日志**：记录每次完成的游戏（timestamp, sceneId, endingId）
-- **JSON 聚合**：实时统计总次数、场景次数、结局次数
-- **实时显示**：首页显示总游戏人数，结果页显示「人与你同感」和触发率
-
-```
-// CSV 格式
-timestamp,sceneId,endingId
-1735720000000,elevator,ending_perfect
-
-// 统计结果
-{"totalPlayCount":1,"sceneStats":{"elevator":1},"endingStats":{"ending_perfect":1}}
 ```
 
 ## 🎮 核心功能
@@ -76,9 +61,42 @@ timestamp,sceneId,endingId
 - ✅ 分享功能（微博、QQ、微信）
 - ✅ 响应式设计
 
+## 🛠️ 自定义场景
+
+添加新场景：在 `src/data/scenes/` 创建文件，参考现有格式：
+
+```typescript
+// src/data/scenes/myscenario.ts
+import { Scene } from './types';
+
+const myScenario: Scene = {
+  id: 'myscenario',
+  name: '我的场景',
+  type: 'psychology',
+  steps: {
+    start: {
+      id: 'start',
+      content: '故事背景...',
+      choices: [
+        { id: 'c1', text: '选项A', resultText: '结果A', nextStepId: 'ending_good' },
+        { id: 'c2', text: '选项B', resultText: '结果B', nextStepId: 'ending_bad' },
+      ],
+    },
+  },
+  endings: {
+    ending_good: { id: 'ending_good', type: 'good', goldSentence: '金句', probability: 0.3 },
+    ending_bad: { id: 'ending_bad', type: 'bad', goldSentence: '金句', probability: 0.2 },
+  },
+};
+
+export default myScenario;
+```
+
+然后在 `src/data/scenes/index.ts` 中导出即可。
+
 ## 📤 分享配置
 
-分享链接的域名可通过环境变量配置：
+分享链接域名可通过环境变量配置：
 
 ```bash
 # .env
@@ -86,46 +104,19 @@ NEXT_PUBLIC_BASE_URL=http://localhost:3000  # 开发环境
 NEXT_PUBLIC_BASE_URL=https://30second.life   # 生产环境
 ```
 
-不配置时默认使用 `https://30second.life`。
-
-## 🎭 场景分类
-
-### 生活场景 (38个)
-电梯偶遇、相亲翻车、面试翻车、相亲遇到前任、领导敬酒、偶遇陌生人、微信发错消息、地铁让座、乔迁新居、外卖送达、礼物选择、新年祝福、出租车对话、抖音关注、社交恐惧、讨好型人格...
-
-### 心理学场景 (62个)
-- **焦虑障碍**: 健康焦虑、死亡焦虑、社交恐惧、选择困难、灾难化思维
-- **情绪问题**: 愤怒管理、情绪失调、反刍思维、空虚感
-- **创伤相关**: PTSD、替代性创伤、情感忽视、解离体验
-- **依恋关系**: 回避依恋、分离焦虑、有毒关系
-- **自我认知**: 低自尊、自我认同、冒充者综合征、身体形象
-- **成瘾行为**: 网瘾、冲动控制、囤积障碍
-- **职场心理**: 职业倦怠、工作生活失衡、决策疲劳
-- **道德困境**: 道德冲突、宽恕、信任问题
-- **积极心理**: 习得性乐观、情绪智力、自我照顾
-
-## 📊 结局分布
-
-| 类型 | 概率 | 描述 |
-|------|------|------|
-| 🌟 Perfect | 8% | 最佳结局 |
-| 😊 Good | 25% | 好结局 |
-| 😐 Normal | 35% | 普通结局 |
-| 😅 Awkward | 22% | 尴尬结局 |
-| 😢 Bad | 10% | 糟糕结局 |
+默认使用 `https://30second.life`。
 
 ## 🤖 AI 故事生成
 
-支持调用通义千问生成个性化故事：
+配置通义千问 API：
 
 ```bash
-# 配置 API Key
 export DASHSCOPE_API_KEY=your-api-key
 ```
 
 - 模型：qwen-turbo
-- 输出：约100字的个性化故事
-- Fallback：内置故事模板
+- 输出：约100字个性化故事
+- 无 API Key 时使用 fallback 故事模板
 
 ## 🛠️ 技术栈
 
@@ -142,10 +133,9 @@ export DASHSCOPE_API_KEY=your-api-key
 ### 服务器部署
 
 ```bash
-# 1. 安装 Node.js (使用 nvm)
+# 1. 安装 Node.js (nvm)
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.0/install.sh | bash
-nvm install 20
-nvm use 20
+nvm install 20 && nvm use 20
 
 # 2. 安装依赖
 pnpm install
@@ -156,14 +146,14 @@ pnpm build
 # 4. 启动
 pnpm start
 
-# 5. 使用 PM2 管理进程（可选）
+# 5. PM2 管理（可选）
 pm2 start npm --name "30s-life" -- run start
 ```
 
-**注意事项：**
-- 确保服务器开放 3000 端口
-- 配置 Nginx 反向代理（可选，用于域名访问）
-- 配置 `DASHSCOPE_API_KEY` 环境变量用于 AI 故事生成
+**注意：**
+- 开放 3000 端口
+- Nginx 反向代理（可选，用于域名访问）
+- 配置 `DASHSCOPE_API_KEY` 用于 AI 故事生成
 
 ## 📄 许可证
 
