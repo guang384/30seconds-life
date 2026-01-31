@@ -4,6 +4,7 @@ import { Suspense, useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { scenes, getSceneStep, getEndingById, Ending, useGameStore } from '@/data/scenes';
+import { getStats, getEndingPlayCount } from '@/services/stats';
 
 interface GameResult {
   sceneId: string;
@@ -38,6 +39,7 @@ function ResultContent() {
   const [userChoices, setUserChoices] = useState<UserChoice[]>([]);
   const [generatedStory, setGeneratedStory] = useState<string | null>(null);
   const [isGeneratingStory, setIsGeneratingStory] = useState(false);
+  const [stats, setStats] = useState({ totalPlayCount: 0, endingPlayCount: 0 });
   
   // 读取用户选择路径
   useEffect(() => {
@@ -77,6 +79,17 @@ function ResultContent() {
     const ending = getEndingById(endingId, sceneId);
     if (ending) {
       setGameResult({ sceneId, ending });
+      
+      // 加载统计数据
+      async function loadStats() {
+        const allStats = await getStats();
+        const endingCount = await getEndingPlayCount(endingId);
+        setStats({
+          totalPlayCount: allStats.totalPlayCount,
+          endingPlayCount: endingCount,
+        });
+      }
+      loadStats();
     } else {
       setError('结局不存在');
       setTimeout(() => router.push('/'), 2000);
@@ -557,13 +570,18 @@ function ResultContent() {
             <div className="flex justify-center gap-8 text-gray-400">
               <div className="text-center">
                 <div className="text-2xl font-bold text-[#4ECDC4]">
-                  {Math.floor(Math.random() * 20000 + 5000).toLocaleString()}
+                  {stats.endingPlayCount > 0 ? stats.endingPlayCount.toLocaleString() : '—'}
                 </div>
                 <div className="text-xs">人和你一样</div>
               </div>
               <div className="text-center">
                 <div className="text-2xl font-bold text-[#4ECDC4]">
-                  {ending.probability * 100 < 1 ? '<1' : Math.floor(ending.probability * 100)}%
+                  {stats.totalPlayCount > 0 
+                    ? (stats.endingPlayCount / stats.totalPlayCount * 100 < 1 
+                        ? '<1' 
+                        : Math.floor(stats.endingPlayCount / stats.totalPlayCount * 100))
+                    : '—'
+                  }%
                 </div>
                 <div className="text-xs">触发率</div>
               </div>
