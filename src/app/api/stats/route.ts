@@ -19,7 +19,7 @@ interface GameStats {
 // 初始化 CSV（如果不存在）
 function initCSV() {
   if (!fs.existsSync(CSV_PATH)) {
-    fs.writeFileSync(CSV_PATH, 'timestamp,sceneId,endingId,type\n');
+    fs.writeFileSync(CSV_PATH, 'timestamp,sceneId,endingId\n');
   }
 }
 
@@ -36,7 +36,7 @@ function readStats(): GameStats {
   };
   
   for (const line of lines) {
-    const [timestamp, sceneId, endingId, type] = line.split(',');
+    const [timestamp, sceneId, endingId] = line.split(',');
     if (!timestamp) continue;
     
     stats.totalPlayCount++;
@@ -46,8 +46,7 @@ function readStats(): GameStats {
     }
     
     if (endingId && endingId !== 'undefined') {
-      const key = `${sceneId}_${endingId}`;
-      stats.endingStats[key] = (stats.endingStats[key] || 0) + 1;
+      stats.endingStats[endingId] = (stats.endingStats[endingId] || 0) + 1;
     }
   }
   
@@ -76,15 +75,15 @@ export async function GET() {
 export async function POST(req: NextRequest) {
   try {
     initCSV();
-    const { sceneId, endingId, type } = await req.json();
+    const { sceneId, endingId } = await req.json();
     
     const timestamp = Date.now().toString();
-    const line = `${timestamp},${sceneId || ''},${endingId || ''},${type || ''}\n`;
+    // 简化格式：timestamp,sceneId,endingId
+    const line = `${timestamp},${sceneId || ''},${endingId || ''}\n`;
     
-    // 直接追加（简单可靠）
     fs.appendFileSync(CSV_PATH, line);
     
-    // 使缓存失效，下次读取时重新计算
+    // 使缓存失效
     cachedStats = null;
     
     return NextResponse.json({ success: true });
