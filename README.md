@@ -4,9 +4,9 @@
 
 ## 📱 预览
 
-| 首页 | 游戏 | 结果 |
-|------|------|------|
-| ![首页](public/screenshot-home.png) | ![游戏](public/screenshot-game.png) | ![结果](public/screenshot-result.png) |
+| 首页 | 游戏 | 结果 | 分享 |
+|------|------|------|------|
+| ![首页](public/screenshot-home.png) | ![游戏](public/screenshot-game.png) | ![结果](public/screenshot-result.png) | ![分享](public/screenshot-share.png) |
 
 ## 🚀 快速开始
 
