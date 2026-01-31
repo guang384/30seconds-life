@@ -39,7 +39,7 @@ function ResultContent() {
   const [userChoices, setUserChoices] = useState<UserChoice[]>([]);
   const [generatedStory, setGeneratedStory] = useState<string | null>(null);
   const [isGeneratingStory, setIsGeneratingStory] = useState(false);
-  const [stats, setStats] = useState({ totalPlayCount: 0, endingPlayCount: 0 });
+  const [stats, setStats] = useState({ totalStartCount: 0, endingPlayCount: 0 });
   
   // 读取用户选择路径
   useEffect(() => {
@@ -85,7 +85,7 @@ function ResultContent() {
         const allStats = await getStats();
         const endingCount = await getEndingPlayCount(endingId);
         setStats({
-          totalPlayCount: allStats.totalPlayCount,
+          totalStartCount: allStats.totalStartCount,
           endingPlayCount: endingCount,
         });
       }
@@ -577,10 +577,10 @@ function ResultContent() {
               </div>
               <div className="text-center">
                 <div className="text-2xl font-bold text-[#4ECDC4]">
-                  {stats.totalPlayCount > 0 
-                    ? (stats.endingPlayCount / stats.totalPlayCount * 100 < 1 
+                  {stats.totalStartCount > 0 
+                    ? (stats.endingPlayCount / stats.totalStartCount * 100 < 1 
                         ? '<1' 
-                        : Math.floor(stats.endingPlayCount / stats.totalPlayCount * 100))
+                        : Math.floor(stats.endingPlayCount / stats.totalStartCount * 100))
                     : '—'
                   }%
                 </div>

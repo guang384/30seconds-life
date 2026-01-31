@@ -1,9 +1,14 @@
 /**
  * 统计服务 - CSV 日志 + JSON 统计
+ * 
+ * 记录类型：
+ * - start: 游戏开始（每次游戏都记录）
+ * - end: 获得结局
  */
 
 export interface GameStats {
-  totalPlayCount: number;
+  totalStartCount: number;
+  totalEndCount: number;
   sceneStats: Record<string, number>;
   endingStats: Record<string, number>;
 }
@@ -18,7 +23,7 @@ export async function initStats(): Promise<GameStats> {
   } catch {
     console.error('Failed to init stats');
   }
-  return { totalPlayCount: 0, sceneStats: {}, endingStats: {} };
+  return { totalStartCount: 0, totalEndCount: 0, sceneStats: {}, endingStats: {} };
 }
 
 // 获取统计
@@ -29,14 +34,22 @@ export async function getStats(): Promise<GameStats> {
   } catch {
     console.error('Failed to fetch stats');
   }
-  return { totalPlayCount: 0, sceneStats: {}, endingStats: {} };
+  return { totalStartCount: 0, totalEndCount: 0, sceneStats: {}, endingStats: {} };
 }
 
-// 记录游戏
-export async function recordGame(sceneId: string, endingId?: string): Promise<void> {
+// 记录游戏开始（每次开始都+1）
+export async function recordGameStart(sceneId: string): Promise<void> {
   await fetch(API_URL, {
     method: 'POST',
-    body: JSON.stringify({ sceneId, endingId }),
+    body: JSON.stringify({ type: 'start', sceneId }),
+  });
+}
+
+// 记录游戏结束（获得结局时+1）
+export async function recordGameEnd(sceneId: string, endingId: string): Promise<void> {
+  await fetch(API_URL, {
+    method: 'POST',
+    body: JSON.stringify({ type: 'end', sceneId, endingId }),
   });
 }
 

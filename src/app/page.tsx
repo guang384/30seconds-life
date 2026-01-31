@@ -18,7 +18,7 @@ export default function HomePage() {
   useEffect(() => {
     async function loadStats() {
       const stats = await getStats();
-      setTotalPlayCount(stats.totalPlayCount);
+      setTotalPlayCount(stats.totalStartCount);  // 使用 totalStartCount
     }
     loadStats();
     setSceneCount(Object.keys(scenes).length);
