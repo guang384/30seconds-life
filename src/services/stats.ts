@@ -32,46 +32,32 @@ export async function initStats(): Promise<GameStats> {
 }
 
 export const statsService = {
-  // 获取统计（从内存/JSON）
+  // 获取统计
   async getStats(): Promise<GameStats> {
     try {
       const res = await fetch(API_URL, { cache: 'no-store' });
-      if (res.ok) {
-        return await res.json();
-      }
+      if (res.ok) return await res.json();
     } catch {
       console.error('Failed to fetch stats');
     }
     return { totalPlayCount: 0, sceneStats: {}, endingStats: {} };
   },
   
-  // 记录游戏开始
-  async incrementTotalPlay(): Promise<void> {
+  // 记录游戏
+  async recordGame(sceneId: string, endingId?: string): Promise<void> {
     await fetch(API_URL, {
       method: 'POST',
-      body: JSON.stringify({ type: 'total' }),
+      body: JSON.stringify({ sceneId, endingId }),
     });
   },
   
-  async incrementScenePlay(sceneId: string): Promise<void> {
-    await fetch(API_URL, {
-      method: 'POST',
-      body: JSON.stringify({ sceneId, type: 'scene' }),
-    });
-  },
-  
-  async incrementEndingPlay(sceneId: string, endingId: string): Promise<void> {
-    await fetch(API_URL, {
-      method: 'POST',
-      body: JSON.stringify({ sceneId, endingId, type: 'ending' }),
-    });
-  },
-  
+  // 获取场景次数
   async getScenePlayCount(sceneId: string): Promise<number> {
     const stats = await this.getStats();
     return stats.sceneStats[sceneId] || 0;
   },
   
+  // 获取结局次数
   async getEndingPlayCount(endingId: string): Promise<number> {
     const stats = await this.getStats();
     return stats.endingStats[endingId] || 0;
@@ -81,9 +67,7 @@ export const statsService = {
 // 便捷函数
 export const initStats = () => statsService.initStats();
 export const getStats = () => statsService.getStats();
-export const incrementTotalPlay = () => statsService.incrementTotalPlay();
-export const incrementScenePlay = (sceneId: string) => statsService.incrementScenePlay(sceneId);
-export const incrementEndingPlay = (sceneId: string, endingId: string) => 
-  statsService.incrementEndingPlay(sceneId, endingId);
+export const recordGame = (sceneId: string, endingId?: string) => 
+  statsService.recordGame(sceneId, endingId);
 export const getScenePlayCount = (sceneId: string) => statsService.getScenePlayCount(sceneId);
 export const getEndingPlayCount = (endingId: string) => statsService.getEndingPlayCount(endingId);

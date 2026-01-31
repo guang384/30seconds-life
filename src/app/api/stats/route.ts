@@ -9,7 +9,7 @@ const JSON_PATH = path.join(process.cwd(), 'stats.json');
 // 内存缓存（游戏启动时加载）
 let memoryStats: GameStats | null = null;
 let lastLoadTime = 0;
-const MEMORY_DURATION = 5 * 60 * 1000; // 5分钟内存缓存
+const MEMORY_DURATION = 5 * 60 * 1000; // 5分钟缓存
 
 interface GameStats {
   totalPlayCount: number;
@@ -17,15 +17,17 @@ interface GameStats {
   endingStats: Record<string, number>;
 }
 
-// 初始化 CSV（如果不存在）
-function initCSV() {
+// 全局初始化（只执行一次）
+let initialized = false;
+function ensureInit() {
+  if (initialized) return;
+  
+  // 初始化 CSV
   if (!fs.existsSync(CSV_PATH)) {
     fs.writeFileSync(CSV_PATH, 'timestamp,sceneId,endingId\n');
   }
-}
-
-// 初始化 JSON（如果不存在）
-function initJSON() {
+  
+  // 初始化 JSON
   if (!fs.existsSync(JSON_PATH)) {
     fs.writeFileSync(JSON_PATH, JSON.stringify({
       totalPlayCount: 0,
@@ -33,11 +35,13 @@ function initJSON() {
       endingStats: {},
     }));
   }
+  
+  initialized = true;
 }
 
-// 从 CSV 聚合统计（定期执行）
+// 从 CSV 聚合统计
 function aggregateStats(): GameStats {
-  initCSV();
+  ensureInit();
   const content = fs.readFileSync(CSV_PATH, 'utf-8');
   const lines = content.trim().split('\n').slice(1);
   
@@ -48,16 +52,18 @@ function aggregateStats(): GameStats {
   };
   
   for (const line of lines) {
+    if (!line) continue;
+    
     const [timestamp, sceneId, endingId] = line.split(',');
     if (!timestamp) continue;
     
     stats.totalPlayCount++;
     
-    if (sceneId && sceneId !== 'undefined') {
+    if (sceneId) {
       stats.sceneStats[sceneId] = (stats.sceneStats[sceneId] || 0) + 1;
     }
     
-    if (endingId && endingId !== 'undefined') {
+    if (endingId) {
       stats.endingStats[endingId] = (stats.endingStats[endingId] || 0) + 1;
     }
   }
@@ -67,7 +73,7 @@ function aggregateStats(): GameStats {
 
 // 从 JSON 读取统计
 function readJSONStats(): GameStats {
-  initJSON();
+  ensureInit();
   try {
     const content = fs.readFileSync(JSON_PATH, 'utf-8');
     return JSON.parse(content);
@@ -76,12 +82,13 @@ function readJSONStats(): GameStats {
   }
 }
 
-// 写入 JSON 统计（定期聚合后调用）
+// 写入 JSON 统计（不加缩进，减小文件体积）
 function writeJSONStats(stats: GameStats) {
-  fs.writeFileSync(JSON_PATH, JSON.stringify(stats, null, 2));
+  ensureInit();
+  fs.writeFileSync(JSON_PATH, JSON.stringify(stats));
 }
 
-// GET: 获取统计（从内存/JSON 读取，快）
+// GET: 获取统计（从内存/JSON 读取）
 export async function GET() {
   const now = Date.now();
   
@@ -100,38 +107,31 @@ export async function GET() {
   }
 }
 
-// POST: 记录游戏（只写 CSV，异步聚合到 JSON）
+// POST: 记录游戏
 export async function POST(req: NextRequest) {
   try {
-    initCSV();
+    ensureInit();
     const { sceneId, endingId } = await req.json();
     
-    const timestamp = Date.now().toString();
-    const line = `${timestamp},${sceneId || ''},${endingId || ''}\n`;
-    
-    // 追加到 CSV（日志）
+    // 追加到 CSV
+    const line = `${Date.now()},${sceneId || ''},${endingId || ''}\n`;
     fs.appendFileSync(CSV_PATH, line);
     
-    // 立即更新内存（用户马上能看到最新）
+    // 立即更新内存
     if (memoryStats) {
       memoryStats.totalPlayCount++;
-      if (sceneId) {
-        memoryStats.sceneStats[sceneId] = (memoryStats.sceneStats[sceneId] || 0) + 1;
-      }
-      if (endingId) {
-        memoryStats.endingStats[endingId] = (memoryStats.endingStats[endingId] || 0) + 1;
-      }
+      if (sceneId) memoryStats.sceneStats[sceneId] = (memoryStats.sceneStats[sceneId] || 0) + 1;
+      if (endingId) memoryStats.endingStats[endingId] = (memoryStats.endingStats[endingId] || 0) + 1;
     }
     
-    // 异步聚合到 JSON（后台执行，不阻塞响应）
+    // 异步聚合到 JSON（后台执行）
     setTimeout(() => {
       try {
-        const latestStats = aggregateStats();
-        writeJSONStats(latestStats);
+        writeJSONStats(aggregateStats());
       } catch (e) {
         console.error('Failed to aggregate stats:', e);
       }
-    }, 100); // 100ms 后后台执行
+    }, 100);
     
     return NextResponse.json({ success: true });
   } catch (error) {
@@ -139,18 +139,15 @@ export async function POST(req: NextRequest) {
   }
 }
 
-// POST /api/stats/init: 初始化（游戏启动时调用）
+// PUT: 初始化（游戏启动时调用）
 export async function PUT() {
   try {
-    // 重新聚合 CSV 到 JSON
     const stats = aggregateStats();
     writeJSONStats(stats);
-    
-    // 加载到内存
     memoryStats = stats;
     lastLoadTime = Date.now();
     
-    return NextResponse.json({ success: true, stats });
+    return NextResponse.json({ success: true });
   } catch (error) {
     return NextResponse.json({ error: 'Failed to init stats' }, { status: 500 });
   }
