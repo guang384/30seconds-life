@@ -94,11 +94,15 @@ function writeJSONStats(stats: GameStats) {
   fs.writeFileSync(JSON_PATH, JSON.stringify(stats));
 }
 
-// GET: 获取统计（每次都从 CSV 聚合，确保实时）
+// GET: 获取统计
 export async function GET() {
   try {
     const stats = aggregateStats();
-    return NextResponse.json(stats);
+    return NextResponse.json(stats, {
+      headers: {
+        'Cache-Control': 'no-store, no-cache, must-revalidate',
+      },
+    });
   } catch (error) {
     return NextResponse.json({ error: 'Failed to read stats' }, { status: 500 });
   }
