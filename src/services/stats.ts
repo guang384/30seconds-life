@@ -1,10 +1,10 @@
 /**
- * 统计服务 - 本地存储实现
+ * 统计服务 - 服务器 CSV 存储
  * 
- * 数据存在用户浏览器 localStorage
- * 后续可替换为：腾讯云 CloudBase、Supabase、Vercel KV 等云服务
+ * 数据存储在服务器的 stats.csv 文件中
+ * 多人共享同一份数据
  * 
- * 切换云服务只需修改这里，不需要改业务代码
+ * 优化：读取有 5 分钟缓存，写入实时
  */
 
 export interface GameStats {
@@ -13,71 +13,70 @@ export interface GameStats {
   endingStats: Record<string, number>;
 }
 
-export interface StatsService {
-  getStats(): GameStats;
-  incrementTotalPlay(): void;
-  incrementScenePlay(sceneId: string): void;
-  incrementEndingPlay(sceneId: string, endingId: string): void;
-  getScenePlayCount(sceneId: string): number;
-  getEndingPlayCount(endingId: string): number;
-}
+const API_URL = '/api/stats';
+const FETCH_INTERVAL = 5 * 60 * 1000; // 5分钟
 
-// ==================== localStorage 实现 ====================
+// 前端缓存
+let cachedStats: GameStats | null = null;
+let lastFetchTime = 0;
 
-const STORAGE_KEY = '30s_game_stats';
-
-function getLocalStats(): GameStats {
-  if (typeof window === 'undefined') {
-    return { totalPlayCount: 0, sceneStats: {}, endingStats: {} };
-  }
-  
-  const stored = localStorage.getItem(STORAGE_KEY);
-  if (stored) {
-    try {
-      return JSON.parse(stored);
-    } catch {
-      return { totalPlayCount: 0, sceneStats: {}, endingStats: {} };
+export const statsService = {
+  // 获取统计（5分钟缓存）
+  async getStats(): Promise<GameStats> {
+    const now = Date.now();
+    
+    // 5分钟内直接返回缓存
+    if (cachedStats && now - lastFetchTime < FETCH_INTERVAL) {
+      return cachedStats;
     }
-  }
-  return { totalPlayCount: 0, sceneStats: {}, endingStats: {} };
-}
-
-function saveLocalStats(stats: GameStats): void {
-  if (typeof window === 'undefined') return;
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(stats));
-}
-
-const localStatsService: StatsService = {
-  getStats() {
-    return getLocalStats();
+    
+    try {
+      const res = await fetch(API_URL, { cache: 'no-store' });
+      if (res.ok) {
+        cachedStats = await res.json();
+        lastFetchTime = now;
+        return cachedStats;
+      }
+    } catch {
+      console.error('Failed to fetch stats');
+    }
+    
+    return cachedStats || {
+      totalPlayCount: 0,
+      sceneStats: {},
+      endingStats: {},
+    };
   },
   
-  incrementTotalPlay() {
-    const stats = getLocalStats();
-    stats.totalPlayCount += 1;
-    saveLocalStats(stats);
+  // 写入操作
+  async incrementTotalPlay(): Promise<void> {
+    await fetch(API_URL, {
+      method: 'POST',
+      body: JSON.stringify({ type: 'total' }),
+    });
   },
   
-  incrementScenePlay(sceneId: string) {
-    const stats = getLocalStats();
-    stats.sceneStats[sceneId] = (stats.sceneStats[sceneId] || 0) + 1;
-    saveLocalStats(stats);
+  async incrementScenePlay(sceneId: string): Promise<void> {
+    await fetch(API_URL, {
+      method: 'POST',
+      body: JSON.stringify({ sceneId, type: 'scene' }),
+    });
   },
   
-  incrementEndingPlay(sceneId: string, endingId: string) {
-    const stats = getLocalStats();
-    const key = `${sceneId}_${endingId}`;
-    stats.endingStats[key] = (stats.endingStats[key] || 0) + 1;
-    saveLocalStats(stats);
+  async incrementEndingPlay(sceneId: string, endingId: string): Promise<void> {
+    await fetch(API_URL, {
+      method: 'POST',
+      body: JSON.stringify({ sceneId, endingId, type: 'ending' }),
+    });
   },
   
-  getScenePlayCount(sceneId: string) {
-    const stats = getLocalStats();
+  async getScenePlayCount(sceneId: string): Promise<number> {
+    const stats = await this.getStats();
     return stats.sceneStats[sceneId] || 0;
   },
   
-  getEndingPlayCount(endingId: string) {
-    const stats = getLocalStats();
+  async getEndingPlayCount(endingId: string): Promise<number> {
+    const stats = await this.getStats();
     let total = 0;
     Object.keys(stats.endingStats).forEach(key => {
       if (key.endsWith(`_${endingId}`)) {
@@ -86,32 +85,20 @@ const localStatsService: StatsService = {
     });
     return total;
   },
+  
+  // 强制刷新缓存（用户可能想看最新数据）
+  async refreshStats(): Promise<GameStats> {
+    cachedStats = null;
+    return this.getStats();
+  },
 };
-
-// ==================== 默认导出 ====================
-
-export const statsService: StatsService = localStatsService;
 
 // 便捷函数
 export const getStats = () => statsService.getStats();
+export const refreshStats = () => statsService.refreshStats();
 export const incrementTotalPlay = () => statsService.incrementTotalPlay();
 export const incrementScenePlay = (sceneId: string) => statsService.incrementScenePlay(sceneId);
 export const incrementEndingPlay = (sceneId: string, endingId: string) => 
   statsService.incrementEndingPlay(sceneId, endingId);
 export const getScenePlayCount = (sceneId: string) => statsService.getScenePlayCount(sceneId);
 export const getEndingPlayCount = (endingId: string) => statsService.getEndingPlayCount(endingId);
-
-// ==================== 后续替换云服务示例 ====================
-//
-// 方案 A：腾讯云 CloudBase
-// import { cloudStatsService } from '@/services/tencentStats';
-// export const statsService = cloudStatsService;
-//
-// 方案 B：Supabase
-// import { supabaseStatsService } from '@/services/supabaseStats';
-// export const statsService = supabaseStatsService;
-//
-// 方案 C：Vercel KV
-// import { kvStatsService } from '@/services/kvStats';
-// export const statsService = kvStatsService;
-//

@@ -43,11 +43,11 @@ export const useGameStore = create<GameState>((set, get) => ({
   timeoutChoiceText: null,
 
   // 开始游戏
-  startGame: (sceneId) => {
+  startGame: async (sceneId) => {
     const id = sceneId || getRandomSceneId();
     const startStep = getStartStep(id);
     
-    // 记录统计（同步）
+    // 异步记录统计
     incrementTotalPlay();
     incrementScenePlay(id);
     
