@@ -347,13 +347,16 @@ function ResultContent() {
             <div className="mb-4">
               <button
                 onClick={copyStory}
-                className={`w-full py-4 rounded-xl font-bold text-lg transition-all transform hover:scale-[1.02] ${
-                  copied 
-                    ? 'bg-green-500 text-white' 
-                    : 'bg-gradient-to-r from-[#4ECDC4] to-[#45B7AA] text-[#1A1A2E]'
+                disabled={isGeneratingStory}
+                className={`w-full py-4 rounded-xl font-bold text-lg transition-all transform ${
+                  isGeneratingStory 
+                    ? 'bg-gray-600 text-gray-400 cursor-not-allowed'
+                    : copied 
+                      ? 'bg-green-500 text-white'
+                      : 'bg-gradient-to-r from-[#4ECDC4] to-[#45B7AA] text-[#1A1A2E] hover:scale-[1.02]'
                 }`}
               >
-                {copied ? '✓ 复制成功！快去分享给朋友吧~' : '🚀 复制去分享'}
+                {copied ? '✓ 复制成功！快去分享给朋友吧~' : isGeneratingStory ? '🤖 AI生成中...' : '🚀 复制去分享'}
               </button>
             </div>
             
