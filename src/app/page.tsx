@@ -16,8 +16,11 @@ export default function HomePage() {
   
   // 获取统计数据
   useEffect(() => {
-    const stats = getStats();
-    setTotalPlayCount(stats.totalPlayCount);
+    async function loadStats() {
+      const stats = await getStats();
+      setTotalPlayCount(stats.totalPlayCount);
+    }
+    loadStats();
     setSceneCount(Object.keys(scenes).length);
     const totalEndings = Object.values(endings).reduce((sum, arr) => sum + arr.length, 0);
     setEndingCount(totalEndings);
