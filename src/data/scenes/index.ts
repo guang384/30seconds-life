@@ -48,6 +48,28 @@ import { scene as giftScene, endings as giftEndings } from './gift';
 import { scene as newyearScene, endings as newyearEndings } from './newyear';
 import { scene as taxiScene, endings as taxiEndings } from './taxi';
 import { scene as douyinFollowScene, endings as douyinFollowEndings } from './douyinfollow';
+import { scene as socialAnxietyScene, endings as socialAnxietyEndings } from './socialanxiety';
+import { scene as peoplesPleaderScene, endings as peoplesPleaderEndings } from './peoplespleaser';
+import { scene as choiceAnxietyScene, endings as choiceAnxietyEndings } from './choiceanxiety';
+import { scene as socialMediaScene, endings as socialMediaEndings } from './socialmedia';
+import { scene as familyCompareScene, endings as familyCompareEndings } from './familycompare';
+import { scene as workPressureScene, endings as workPressureEndings } from './workpressure';
+import { scene as relationshipAnxietyScene, endings as relationshipAnxietyEndings } from './relationshipanxiety';
+import { scene as selfWorthScene, endings as selfWorthEndings } from './selfworth';
+import { scene as groupPressureScene, endings as groupPressureEndings } from './grouppressure';
+import { scene as regretScene, endings as regretEndings } from './regret';
+import { scene as lonelinessScene, endings as lonelinessEndings } from './loneliness';
+import { scene as imposterScene, endings as imposterEndings } from './imposter';
+import { scene as procrastinationScene, endings as procrastinationEndings } from './procrastination';
+import { scene as growthPainScene, endings as growthPainEndings } from './growthpain';
+import { scene as compareOthersScene, endings as compareOthersEndings } from './compareothers';
+import { scene as perfectionismScene, endings as perfectionismEndings } from './perfectionism';
+import { scene as needToBeUnderstoodScene, endings as needToBeUnderstoodEndings } from './needtobeunderstood';
+import { scene as selfIdentityScene, endings as selfIdentityEndings } from './selfidentity';
+import { scene as traumaScene, endings as traumaEndings } from './trauma';
+import { scene as fearOfFailureScene, endings as fearOfFailureEndings } from './fearoffailure';
+import { scene as toxicRelationshipScene, endings as toxicRelationshipEndings } from './toxicrelationship';
+import { scene as boundaryScene, endings as boundaryEndings } from './boundary';
 
 // 场景列表
 export const scenes: Record<string, Scene> = {
@@ -95,6 +117,28 @@ export const scenes: Record<string, Scene> = {
   newyear: newyearScene,
   taxi: taxiScene,
   douyinfollow: douyinFollowScene,
+  socialanxiety: socialAnxietyScene,
+  peoplespleaser: peoplesPleaderScene,
+  choiceanxiety: choiceAnxietyScene,
+  socialmedia: socialMediaScene,
+  familycompare: familyCompareScene,
+  workpressure: workPressureScene,
+  relationshipanxiety: relationshipAnxietyScene,
+  selfworth: selfWorthScene,
+  grouppressure: groupPressureScene,
+  regret: regretScene,
+  loneliness: lonelinessScene,
+  imposter: imposterScene,
+  procrastination: procrastinationScene,
+  growthpain: growthPainScene,
+  compareothers: compareOthersScene,
+  perfectionism: perfectionismScene,
+  needtobeunderstood: needToBeUnderstoodScene,
+  selfidentity: selfIdentityScene,
+  trauma: traumaScene,
+  fearoffailure: fearOfFailureScene,
+  toxicrelationship: toxicRelationshipScene,
+  boundary: boundaryScene,
 };
 
 // 结局列表
@@ -143,6 +187,28 @@ export const endings: Record<string, Ending[]> = {
   newyear: newyearEndings,
   taxi: taxiEndings,
   douyinfollow: douyinFollowEndings,
+  socialanxiety: socialAnxietyEndings,
+  peoplespleaser: peoplesPleaderEndings,
+  choiceanxiety: choiceAnxietyEndings,
+  socialmedia: socialMediaEndings,
+  familycompare: familyCompareEndings,
+  workpressure: workPressureEndings,
+  relationshipanxiety: relationshipAnxietyEndings,
+  selfworth: selfWorthEndings,
+  grouppressure: groupPressureEndings,
+  regret: regretEndings,
+  loneliness: lonelinessEndings,
+  imposter: imposterEndings,
+  procrastination: procrastinationEndings,
+  growthpain: growthPainEndings,
+  compareothers: compareOthersEndings,
+  perfectionism: perfectionismEndings,
+  needtobeunderstood: needToBeUnderstoodEndings,
+  selfidentity: selfIdentityEndings,
+  trauma: traumaEndings,
+  fearoffailure: fearOfFailureEndings,
+  toxicrelationship: toxicRelationshipEndings,
+  boundary: boundaryEndings,
 };
 
 // 辅助函数
