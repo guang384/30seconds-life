@@ -48,6 +48,8 @@ import { scene as giftScene, endings as giftEndings } from './gift';
 import { scene as newyearScene, endings as newyearEndings } from './newyear';
 import { scene as taxiScene, endings as taxiEndings } from './taxi';
 import { scene as douyinFollowScene, endings as douyinFollowEndings } from './douyinfollow';
+
+// 心理学场景
 import { scene as socialAnxietyScene, endings as socialAnxietyEndings } from './socialanxiety';
 import { scene as peoplesPleaderScene, endings as peoplesPleaderEndings } from './peoplespleaser';
 import { scene as choiceAnxietyScene, endings as choiceAnxietyEndings } from './choiceanxiety';
@@ -71,8 +73,53 @@ import { scene as fearOfFailureScene, endings as fearOfFailureEndings } from './
 import { scene as toxicRelationshipScene, endings as toxicRelationshipEndings } from './toxicrelationship';
 import { scene as boundaryScene, endings as boundaryEndings } from './boundary';
 
+// 更多心理学场景
+import { scene as avoidantAttachmentScene, endings as avoidantAttachmentEndings } from './avoidantattachment';
+import { scene as catastrophizingScene, endings as catastrophizingEndings } from './catastrophizing';
+import { scene as learnedHelplessnessScene, endings as learnedHelplessnessEndings } from './learnedhelplessness';
+import { scene as rejectionScene, endings as rejectionEndings } from './rejection';
+import { scene as ruminationScene, endings as ruminationEndings } from './rumination';
+import { scene as shameScene, endings as shameEndings } from './shame';
+import { scene as guiltScene, endings as guiltEndings } from './guilt';
+import { scene as angerScene, endings as angerEndings } from './anger';
+import { scene as emotionalNeglectScene, endings as emotionalNeglectEndings } from './emotionalneglect';
+import { scene as identityCrisisScene, endings as identityCrisisEndings } from './identitycrisis';
+import { scene as emptinessScene, endings as emptinessEndings } from './emptiness';
+import { scene as healthAnxietyScene, endings as healthAnxietyEndings } from './healthanxiety';
+import { scene as workLifeBalanceScene, endings as workLifeBalanceEndings } from './worklifebalance';
+import { scene as moneyAnxietyScene, endings as moneyAnxietyEndings } from './moneyanxiety';
+import { scene as agingAnxietyScene, endings as agingAnxietyEndings } from './aginganxiety';
+import { scene as deathAnxietyScene, endings as deathAnxietyEndings } from './deathanxiety';
+import { scene as insomniaScene, endings as insomniaEndings } from './insomnia';
+import { scene as addictionScene, endings as addictionEndings } from './addiction';
+import { scene as moralConflictScene, endings as moralConflictEndings } from './moralconflict';
+import { scene as postpartumScene, endings as postpartumEndings } from './postpartum';
+import { scene as careerBurnoutScene, endings as careerBurnoutEndings } from './careerburnout';
+import { scene as decisionFatigueScene, endings as decisionFatigueEndings } from './decisionfatigue';
+import { scene as separationAnxietyScene, endings as separationAnxietyEndings } from './separationanxiety';
+import { scene as lossAndGriefScene, endings as lossAndGriefEndings } from './lossandgrief';
+import { scene as compassionFatigueScene, endings as compassionFatigueEndings } from './compassionfatigue';
+import { scene as secondaryTraumaScene, endings as secondaryTraumaEndings } from './secondarytrauma';
+import { scene as lowSelfEsteemScene, endings as lowSelfEsteemEndings } from './lowselfesteem';
+import { scene as emotionalDysregulationScene, endings as emotionalDysregulationEndings } from './emotionaldysregulation';
+import { scene as alexithymiaScene, endings as alexithymiaEndings } from './alexithymia';
+import { scene as impulseControlScene, endings as impulseControlEndings } from './impulsecontrol';
+import { scene as dissociationScene, endings as dissociationEndings } from './dissociation';
+import { scene as psychosomaticScene, endings as psychosomaticEndings } from './psychsomatic';
+import { scene as hoardingScene, endings as hoardingEndings } from './hoarding';
+import { scene as trustIssuesScene, endings as trustIssuesEndings } from './trustissues';
+import { scene as bodyImageScene, endings as bodyImageEndings } from './bodyimage';
+import { scene as seasonalAffectectionScene, endings as seasonalAffectectionEndings } from './seasonalaffection';
+import { scene as hyperVigilanceScene, endings as hyperVigilanceEndings } from './hypervigilance';
+import { scene as learnedOptimismScene, endings as learnedOptimismEndings } from './learnedoptimism';
+import { scene as cognitiveBiasScene, endings as cognitiveBiasEndings } from './cognitivebias';
+import { scene as emotionalIntelligenceScene, endings as emotionalIntelligenceEndings } from './emotionalintelligence';
+import { scene as selfCareScene, endings as selfCareEndings } from './selfcare';
+import { scene as forgivenessScene, endings as forgivenessEndings } from './forgiveness';
+
 // 场景列表
 export const scenes: Record<string, Scene> = {
+  // 原有场景
   elevator: elevatorScene,
   blind_date: blindDateScene,
   first_version: firstVersionScene,
@@ -117,6 +164,8 @@ export const scenes: Record<string, Scene> = {
   newyear: newyearScene,
   taxi: taxiScene,
   douyinfollow: douyinFollowScene,
+  
+  // 第一批心理学场景
   socialanxiety: socialAnxietyScene,
   peoplespleaser: peoplesPleaderScene,
   choiceanxiety: choiceAnxietyScene,
@@ -139,10 +188,55 @@ export const scenes: Record<string, Scene> = {
   fearoffailure: fearOfFailureScene,
   toxicrelationship: toxicRelationshipScene,
   boundary: boundaryScene,
+  
+  // 第二批心理学场景
+  avoidantattachment: avoidantAttachmentScene,
+  catastrophizing: catastrophizingScene,
+  learnedhelplessness: learnedHelplessnessScene,
+  rejection: rejectionScene,
+  rumination: ruminationScene,
+  shame: shameScene,
+  guilt: guiltScene,
+  anger: angerScene,
+  emotionalneglect: emotionalNeglectScene,
+  identitycrisis: identityCrisisScene,
+  emptiness: emptinessScene,
+  healthanxiety: healthAnxietyScene,
+  worklifebalance: workLifeBalanceScene,
+  moneyanxiety: moneyAnxietyScene,
+  aginganxiety: agingAnxietyScene,
+  deathanxiety: deathAnxietyScene,
+  insomnia: insomniaScene,
+  addiction: addictionScene,
+  moralconflict: moralConflictScene,
+  postpartum: postpartumScene,
+  careerburnout: careerBurnoutScene,
+  decisionfatigue: decisionFatigueScene,
+  separationanxiety: separationAnxietyScene,
+  lossandgrief: lossAndGriefScene,
+  compassionfatigue: compassionFatigueScene,
+  secondarytrauma: secondaryTraumaScene,
+  lowselfesteem: lowSelfEsteemScene,
+  emotionaldysregulation: emotionalDysregulationScene,
+  alexithymia: alexithymiaScene,
+  impulsecontrol: impulseControlScene,
+  dissociation: dissociationScene,
+  psychsomatic: psychosomaticScene,
+  hoarding: hoardingScene,
+  trustissues: trustIssuesScene,
+  bodyimage: bodyImageScene,
+  seasonalaffection: seasonalAffectectionScene,
+  hypervigilance: hyperVigilanceScene,
+  learnedoptimism: learnedOptimismScene,
+  cognitivebias: cognitiveBiasScene,
+  emotionalintelligence: emotionalIntelligenceScene,
+  selfcare: selfCareScene,
+  forgiveness: forgivenessScene,
 };
 
 // 结局列表
 export const endings: Record<string, Ending[]> = {
+  // 原有场景
   elevator: elevatorEndings,
   blind_date: blindDateEndings,
   first_version: firstVersionEndings,
@@ -187,6 +281,8 @@ export const endings: Record<string, Ending[]> = {
   newyear: newyearEndings,
   taxi: taxiEndings,
   douyinfollow: douyinFollowEndings,
+  
+  // 第一批心理学场景
   socialanxiety: socialAnxietyEndings,
   peoplespleaser: peoplesPleaderEndings,
   choiceanxiety: choiceAnxietyEndings,
@@ -209,6 +305,50 @@ export const endings: Record<string, Ending[]> = {
   fearoffailure: fearOfFailureEndings,
   toxicrelationship: toxicRelationshipEndings,
   boundary: boundaryEndings,
+  
+  // 第二批心理学场景
+  avoidantattachment: avoidantAttachmentEndings,
+  catastrophizing: catastrophizingEndings,
+  learnedhelplessness: learnedHelplessnessEndings,
+  rejection: rejectionEndings,
+  rumination: ruminationEndings,
+  shame: shameEndings,
+  guilt: guiltEndings,
+  anger: angerEndings,
+  emotionalneglect: emotionalNeglectEndings,
+  identitycrisis: identityCrisisEndings,
+  emptiness: emptinessEndings,
+  healthanxiety: healthAnxietyEndings,
+  worklifebalance: workLifeBalanceEndings,
+  moneyanxiety: moneyAnxietyEndings,
+  aginganxiety: agingAnxietyEndings,
+  deathanxiety: deathAnxietyEndings,
+  insomnia: insomniaEndings,
+  addiction: addictionEndings,
+  moralconflict: moralConflictEndings,
+  postpartum: postpartumEndings,
+  careerburnout: careerBurnoutEndings,
+  decisionfatigue: decisionFatigueEndings,
+  separationanxiety: separationAnxietyEndings,
+  lossandgrief: lossAndGriefEndings,
+  compassionfatigue: compassionFatigueEndings,
+  secondarytrauma: secondaryTraumaEndings,
+  lowselfesteem: lowSelfEsteemEndings,
+  emotionaldysregulation: emotionalDysregulationEndings,
+  alexithymia: alexithymiaEndings,
+  impulsecontrol: impulseControlEndings,
+  dissociation: dissociationEndings,
+  psychsomatic: psychosomaticEndings,
+  hoarding: hoardingEndings,
+  trustissues: trustIssuesEndings,
+  bodyimage: bodyImageEndings,
+  seasonalaffection: seasonalAffectectionEndings,
+  hypervigilance: hyperVigilanceEndings,
+  learnedoptimism: learnedOptimismEndings,
+  cognitivebias: cognitiveBiasEndings,
+  emotionalintelligence: emotionalIntelligenceEndings,
+  selfcare: selfCareEndings,
+  forgiveness: forgivenessEndings,
 };
 
 // 辅助函数
