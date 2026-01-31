@@ -43,11 +43,11 @@ export const useGameStore = create<GameState>((set, get) => ({
   timeoutChoiceText: null,
 
   // 开始游戏
-  startGame: (sceneId) => {
+  startGame: async (sceneId) => {
     const id = sceneId || getRandomSceneId();
     const startStep = getStartStep(id);
     
-    // 记录统计
+    // 异步记录统计
     incrementTotalPlay();
     incrementScenePlay(id);
     
@@ -176,7 +176,7 @@ export const useGameStore = create<GameState>((set, get) => ({
 
     const ending = getEndingById(endingId, currentSceneId);
     if (ending) {
-      // 记录结局统计
+      // 异步记录结局统计
       incrementEndingPlay(currentSceneId, endingId);
       
       set({ isGameOver: true, currentEnding: ending });
