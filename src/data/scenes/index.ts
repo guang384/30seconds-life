@@ -11,6 +11,32 @@ import { scene as suspiciousLoveScene, endings as suspiciousLoveEndings } from '
 import { scene as wrongMessageScene, endings as wrongMessageEndings } from './wrongmessage';
 import { scene as toastBossScene, endings as toastBossEndings } from './toastboss';
 import { scene as stolenFoodScene, endings as stolenFoodEndings } from './stolenfood';
+import { scene as bumpIntoStrangerScene, endings as bumpIntoStrangerEndings } from './bumpintostranger';
+import { scene as wrongNameScene, endings as wrongNameEndings } from './wrongname';
+import { scene as wechatRedPacketScene, endings as wechatRedPacketEndings } from './wechatredpacket';
+import { scene as firstDateScene, endings as firstDateEndings } from './firstdate';
+import { scene as elevatorTalkScene, endings as elevatorTalkEndings } from './elevatortalk';
+import { scene as wrongGiftScene, endings as wrongGiftEndings } from './wronggift';
+import { scene as publicPraiseScene, endings as publicPraiseEndings } from './publicpraise';
+import { scene as wrongSeatScene, endings as wrongSeatEndings } from './wrongseat';
+import { scene as onlineDatingScene, endings as onlineDatingEndings } from './onlinedating';
+import { scene as parentsCallScene, endings as parentsCallEndings } from './parentscall';
+import { scene as microwaveScene, endings as microwaveEndings } from './microwave';
+import { scene as interviewScene, endings as interviewEndings } from './interview';
+import { scene as strangerHelpScene, endings as strangerHelpEndings } from './strangerhelp';
+import { scene as groupPhotoScene, endings as groupPhotoEndings } from './groupphoto';
+import { scene as sleepCallScene, endings as sleepCallEndings } from './sleepcall';
+import { scene as breakUpScene, endings as breakUpEndings } from './breakup';
+import { scene as tiktokScene, endings as tiktokEndings } from './tiktok';
+import { scene as prankCallScene, endings as prankCallEndings } from './prankcall';
+import { scene as neighborScene, endings as neighborEndings } from './neighbor';
+import { scene as taobaoRefundScene, endings as taobaoRefundEndings } from './taobaorefund';
+import { scene as carShareScene, endings as carShareEndings } from './carshare';
+import { scene as speechScene, endings as speechEndings } from './speech';
+import { scene as wechatGroupScene, endings as wechatGroupEndings } from './wechatgroup';
+import { scene as gymCrushScene, endings as gymCrushEndings } from './gymcrush';
+import { scene as blindDateBossScene, endings as blindDateBossEndings } from './blinddateboss';
+import { scene as examCheatScene, endings as examCheatEndings } from './examcheat';
 
 // 场景列表
 export const scenes: Record<string, Scene> = {
@@ -21,6 +47,32 @@ export const scenes: Record<string, Scene> = {
   wrongmessage: wrongMessageScene,
   toastboss: toastBossScene,
   stolenfood: stolenFoodScene,
+  bumpintostranger: bumpIntoStrangerScene,
+  wrongname: wrongNameScene,
+  wechatredpacket: wechatRedPacketScene,
+  firstdate: firstDateScene,
+  elevatortalk: elevatorTalkScene,
+  wronggift: wrongGiftScene,
+  publicpraise: publicPraiseScene,
+  wrongseat: wrongSeatScene,
+  onlinedating: onlineDatingScene,
+  parentscall: parentsCallScene,
+  microwave: microwaveScene,
+  interview: interviewScene,
+  strangerhelp: strangerHelpScene,
+  groupphoto: groupPhotoScene,
+  sleepcall: sleepCallScene,
+  breakup: breakUpScene,
+  tiktok: tiktokScene,
+  prankcall: prankCallScene,
+  neighbor: neighborScene,
+  taobaorefund: taobaoRefundScene,
+  carshare: carShareScene,
+  speech: speechScene,
+  wechatgroup: wechatGroupScene,
+  gymcrush: gymCrushScene,
+  blinddateboss: blindDateBossScene,
+  examcheat: examCheatScene,
 };
 
 // 结局列表
@@ -32,6 +84,32 @@ export const endings: Record<string, Ending[]> = {
   wrongmessage: wrongMessageEndings,
   toastboss: toastBossEndings,
   stolenfood: stolenFoodEndings,
+  bumpintostranger: bumpIntoStrangerEndings,
+  wrongname: wrongNameEndings,
+  wechatredpacket: wechatRedPacketEndings,
+  firstdate: firstDateEndings,
+  elevatortalk: elevatorTalkEndings,
+  wronggift: wrongGiftEndings,
+  publicpraise: publicPraiseEndings,
+  wrongseat: wrongSeatEndings,
+  onlinedating: onlineDatingEndings,
+  parentscall: parentsCallEndings,
+  microwave: microwaveEndings,
+  interview: interviewEndings,
+  strangerhelp: strangerHelpEndings,
+  groupphoto: groupPhotoEndings,
+  sleepcall: sleepCallEndings,
+  breakup: breakUpEndings,
+  tiktok: tiktokEndings,
+  prankcall: prankCallEndings,
+  neighbor: neighborEndings,
+  taobaorefund: taobaoRefundEndings,
+  carshare: carShareEndings,
+  speech: speechEndings,
+  wechatgroup: wechatGroupEndings,
+  gymcrush: gymCrushEndings,
+  blinddateboss: blindDateBossEndings,
+  examcheat: examCheatEndings,
 };
 
 // 辅助函数
