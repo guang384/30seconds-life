@@ -78,18 +78,15 @@ timestamp,sceneId,endingId
 
 ## 📤 分享配置
 
-支持分享到微博、QQ、微信。如需添加其他平台，修改 `src/app/result/page.tsx` 中的分享链接：
+分享链接的域名可通过环境变量配置：
 
-```typescript
-// 微博分享
-window.open(`https://service.weibo.com/share/share.php?url=${url}&title=${text}`, '_blank');
-
-// QQ分享  
-window.open(`https://connect.qq.com/widget/shareqq/index.html?url=${url}&title=${text}`, '_blank');
-
-// 微信分享（跳转微信开放平台）
-window.open(`https://wx.qq.com/cgi-bin/mmwebwx-bin/webwxcheckurl?requrl=${url}`, '_blank');
+```bash
+# .env
+NEXT_PUBLIC_BASE_URL=http://localhost:3000  # 开发环境
+NEXT_PUBLIC_BASE_URL=https://30second.life   # 生产环境
 ```
+
+不配置时默认使用 `https://30second.life`。
 
 ## 🎭 场景分类
 

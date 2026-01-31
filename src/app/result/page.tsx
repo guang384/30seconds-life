@@ -137,10 +137,11 @@ function ResultContent() {
     return review;
   };
   
-  // 获取分享链接
+  // 获取分享链接（可配置域名）
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://30second.life';
   const shareUrl = gameResult 
-    ? `https://30second.life/s/${gameResult.sceneId}` 
-    : 'https://30second.life';
+    ? `${baseUrl}/s/${gameResult.sceneId}` 
+    : baseUrl;
   
   // 复制故事+链接
   const copyStory = async () => {
