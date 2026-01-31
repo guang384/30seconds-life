@@ -267,11 +267,6 @@ function GameContent() {
             </button>
           </motion.div>
         )}
-        
-        {/* 底部状态 */}
-        <div className="mt-8 text-center text-gray-500 text-sm">
-          <p>👥 {onlineCount} 人正在进行和你一样的选择</p>
-        </div>
       </main>
     </div>
   );
